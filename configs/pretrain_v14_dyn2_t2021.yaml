@@ -1,0 +1,41 @@
+# 修正版动力学变体：tau 1e-4 -> 0.05（软间隔）、nce_w 0.1 -> 0.01（量级匹配 pair 项）
+# 诊断依据：pretrain_v14_dyn_t2021 的 NCE 在 epoch 1 占训练 loss 99%，
+# 硬间隔把同球员现在/未来撕开，val 自 epoch 2 单调恶化。
+run_name: pretrain_v14_dyn2_t2021
+data:
+  sample_mode: window
+  window_size: 60
+  max_len: 128
+  num_workers: 0
+model:
+  arch: v6
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  dim_ff: 2048
+  dropout: 0.1
+  proj_dim: 128
+  init_half_life: 15.0
+jepa:
+  delta_min: 10
+  delta_max: 60
+  eval_deltas: [20, 60, 90, 120]
+  ema_start: 0.99
+  ema_end: 0.996
+  condition_on_delta: true
+  loss_weight: 1.0
+  nce_weight: 0.01
+  nce_tau: 0.05
+tasks:
+  mask_recon:
+    enabled: true
+    mask_ratio: 0.15
+    loss_weight: 1.0
+optim:
+  batch_size: 256
+  lr: 0.0003
+  weight_decay: 0.01
+  epochs: 20
+  warmup_steps: 500
+  seed: 42
+  bf16: true

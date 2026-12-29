@@ -1,0 +1,42 @@
+# CareerTraj v5 基座预训练：v4（对手嵌入）+ PLR 数值特征嵌入
+run_name: pretrain_v5
+data:
+  sample_mode: window
+  window_size: 20
+  max_len: 512
+  num_workers: 0
+model:
+  arch: v5
+  n_opp: 4096
+  plr_k: 24
+  plr_m: 16
+  plr_sigma: 0.1
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  dim_ff: 2048
+  dropout: 0.1
+  proj_dim: 128
+tasks:
+  mask_ratio: 0.15
+  mask_loss_weight: 1.0
+  contrastive:
+    enabled: true
+    n_clusters: 16
+    tau: 0.1
+    loss_weight: 0.5
+optim:
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 0.01
+  epochs: 50
+  warmup_steps: 500
+  seed: 42
+  bf16: true
+acceptance:
+  val_smooth_l1_max: 0.35
+  knn_surface_purity_min: 0.7
+smoke:
+  enabled: false
+  max_windows: 2000
+  epochs: 2

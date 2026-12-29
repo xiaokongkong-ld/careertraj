@@ -1,0 +1,36 @@
+# CareerTraj v10：JEPA 残差目标 + mask 重建联合
+# 目标 = normalize(未来状态 - 当前状态)：恒等映射零分，逼模型学"状态变化方向"
+# 其余与 v9 一致（v6 架构 / v2 数据 / 20 epoch）
+run_name: pretrain_v10
+data:
+  sample_mode: window
+  window_size: 60
+  max_len: 128
+  num_workers: 0
+model:
+  arch: v6
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  dim_ff: 2048
+  dropout: 0.1
+  proj_dim: 128
+  init_half_life: 15.0
+jepa:
+  delta: 20
+  ema_start: 0.99
+  ema_end: 0.996
+  residual: true       # 预测状态残差而非状态本身（治任务平凡化）
+tasks:
+  mask_recon:
+    enabled: true
+    mask_ratio: 0.15
+    loss_weight: 1.0
+optim:
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 0.01
+  epochs: 20
+  warmup_steps: 500
+  seed: 42
+  bf16: true

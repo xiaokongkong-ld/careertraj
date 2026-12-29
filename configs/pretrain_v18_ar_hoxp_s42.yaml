@@ -1,0 +1,39 @@
+# 自回归臂（GPT 式 next-match prediction），其余与 v18 双时钟一致
+run_name: pretrain_v18_ar_hoxp_s42
+data:
+  sample_mode: window
+  window_size: 60
+  max_len: 128
+  num_workers: 0
+model:
+  arch: v6ar
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  dim_ff: 2048
+  dropout: 0.1
+  proj_dim: 128
+  init_half_life: 15.0
+jepa:
+  delta_min: 10
+  delta_max: 60
+  eval_deltas: [20, 60, 90, 120]
+  ema_start: 0.99
+  ema_end: 0.996
+  condition_on_delta: true
+  loss_weight: 0.0
+  nce_weight: 0.0
+  nce_tau: 0.05
+tasks:
+  mask_recon:
+    enabled: false
+    mask_ratio: 0.15
+    loss_weight: 0.0
+optim:
+  batch_size: 256
+  lr: 0.0003
+  weight_decay: 0.01
+  epochs: 40
+  warmup_steps: 500
+  seed: 42
+  bf16: true

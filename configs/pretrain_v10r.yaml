@@ -1,0 +1,35 @@
+# CareerTraj v10r：纯残差 JEPA（无 mask 重建）
+# 目标 = normalize(未来状态 - 当前状态)，裸跑版——检验无重建锚时的退化风险
+run_name: pretrain_v10r
+data:
+  sample_mode: window
+  window_size: 60
+  max_len: 128
+  num_workers: 0
+model:
+  arch: v6
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  dim_ff: 2048
+  dropout: 0.1
+  proj_dim: 128
+  init_half_life: 15.0
+jepa:
+  delta: 20
+  ema_start: 0.99
+  ema_end: 0.996
+  residual: true
+tasks:
+  mask_recon:
+    enabled: false
+    mask_ratio: 0.15
+    loss_weight: 1.0
+optim:
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 0.01
+  epochs: 20
+  warmup_steps: 500
+  seed: 42
+  bf16: true

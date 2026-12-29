@@ -1,0 +1,12 @@
+# Global path configuration: every path in the codebase resolves through this
+# file. Do not hard-code absolute paths elsewhere.
+#
+# data_root can be overridden with the CAREERTRAJ_DATA_ROOT environment
+# variable (see src/careertraj/paths.py). By default it points at the
+# repository root, so a fresh clone works out of the box.
+data_root: .
+raw_dir: data/raw            # relative to data_root, read-only
+processed_dir: data/processed
+results_dir: results
+figures_dir: results/figures
+tables_dir: results/tables

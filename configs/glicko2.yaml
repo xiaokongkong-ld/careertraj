@@ -1,0 +1,13 @@
+# Glicko-2 基线复现（规格书 §5 评分系统基线）
+# 实现口径：逐场更新（每场 = 一个 rating period，一场对局），不做休赛 RD 膨胀，
+# 与 Elo 基线保持可比。参数取 Glickman 标准默认值。
+glicko2:
+  init_rating: 1500.0
+  init_rd: 350.0
+  init_vol: 0.06
+  tau: 0.5                # 系统常数，约束波动率步长
+  scale: 173.7178         # Glicko-2 <-> 原始评分转换因子
+  convergence_tol: 1.0e-6 # Illinois 迭代收敛阈值
+eval:
+  date_start: "2010-01-01"  # 与主分析窗口对齐评估
+  exclude_team: true

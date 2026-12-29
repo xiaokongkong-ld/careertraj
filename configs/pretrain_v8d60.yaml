@@ -1,0 +1,35 @@
+# CareerTraj v8-delta60：JEPA 最难版——未来窗口与当前窗口零重叠
+# 当前窗口 = e-59~e 场；未来窗口 = e+1~e+60 场（完全 disjoint）
+# 其余与 pretrain_v8.yaml 一致（v6 架构 / v2 数据 / 20 epoch）
+run_name: pretrain_v8d60
+data:
+  sample_mode: window
+  window_size: 60
+  max_len: 128
+  num_workers: 0
+model:
+  arch: v6
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  dim_ff: 2048
+  dropout: 0.1
+  proj_dim: 128
+  init_half_life: 15.0
+jepa:
+  delta: 60            # 零重叠：未来窗口从当前窗口结束后再数 60 场
+  ema_start: 0.99
+  ema_end: 0.996
+tasks:
+  mask_recon:
+    enabled: false
+    mask_ratio: 0.15
+    loss_weight: 1.0
+optim:
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 0.01
+  epochs: 20
+  warmup_steps: 500
+  seed: 42
+  bf16: true

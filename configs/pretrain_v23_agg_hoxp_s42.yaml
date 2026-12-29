@@ -1,0 +1,39 @@
+# 决胜实验臂C：阻尼动力学（v15 全配方），预训练窗口时间截断 <=2021
+run_name: pretrain_v23_agg_hoxp_s42
+data:
+  sample_mode: window
+  window_size: 60
+  max_len: 128
+  num_workers: 0
+model:
+  arch: v6
+  d_model: 512
+  n_layers: 8
+  n_heads: 8
+  dim_ff: 2048
+  dropout: 0.1
+  proj_dim: 128
+  init_half_life: 15.0
+jepa:
+  delta_min: 10
+  delta_max: 60
+  eval_deltas: [20, 60, 90, 120]
+  ema_start: 0.99
+  ema_end: 0.996
+  condition_on_delta: true
+  loss_weight: 1.0
+  nce_weight: 0.01
+  nce_tau: 0.05
+tasks:
+  mask_recon:
+    enabled: true
+    mask_ratio: 0.15
+    loss_weight: 1.0
+optim:
+  batch_size: 256
+  lr: 0.0003
+  weight_decay: 0.01
+  epochs: 40
+  warmup_steps: 500
+  seed: 42
+  bf16: true

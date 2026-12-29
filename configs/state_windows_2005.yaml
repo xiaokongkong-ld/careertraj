@@ -1,0 +1,44 @@
+# State 窗口数据集（2005 起，T1/Fig6 生涯结局预测专用扩展队列）
+# 规格书 §2.1/HANDOFF §2-1：2005–2009 作敏感性附录；T1 的结局可观测队列需要它。
+window:
+  size: 20
+  stride: 5
+  min_matches: 20
+date_range:
+  start: "2005-01-01"
+  end: "2026-12-31"
+exclude_tiers: ["team"]
+normalization:
+  group_by: ["tour"]
+  fit_on: "train"
+channels:
+  stats3:
+    - won
+    - sets_won
+    - sets_lost
+    - games_won
+    - games_lost
+    - dominance_ratio
+    - firstIn_pct
+    - firstWon_pct
+    - secondWon_pct
+    - ace_per_pt
+    - df_per_pt
+    - bpSaved_pct
+    - ret_firstWon_pct
+    - ret_secondWon_pct
+    - bpConv_pct
+    - svpt
+    - ace
+    - df
+    - bpFaced
+    - opp_elo
+    - opp_rank_log1p
+    - elo_diff
+    - days_since_prev
+    - age
+  shares:
+    surface: ["Hard", "Clay", "Grass"]
+    tier: ["G", "F", "M1000", "mid", "low", "O"]
+  booleans:
+    - is_best_of_5

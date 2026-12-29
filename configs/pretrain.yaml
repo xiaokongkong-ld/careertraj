@@ -1,0 +1,35 @@
+# CareerTraj 预训练配置（规格书 §3.2/§3.3）
+data:
+  sample_mode: window        # 训练样本 = 一个 state 窗口（20 场 token 序列）
+  window_size: 20
+  max_len: 512               # 模型支持的最大序列长（window 模式下实际 21 含 CLS）
+  num_workers: 0             # Windows 下先用 0，稳定后再调
+model:
+  d_model: 256
+  n_layers: 6
+  n_heads: 8
+  dim_ff: 1024
+  dropout: 0.1
+  proj_dim: 128              # 对比学习投影头维度
+tasks:
+  mask_ratio: 0.15           # masked match modeling
+  mask_loss_weight: 1.0
+  contrastive:
+    enabled: true
+    n_clusters: 16           # 手工 signature k-means 簇数（仅 train 拟合）
+    tau: 0.1
+    loss_weight: 0.5
+optim:
+  batch_size: 256
+  lr: 3.0e-4
+  weight_decay: 0.01
+  epochs: 50
+  warmup_steps: 500
+  seed: 42
+acceptance:
+  val_smooth_l1_max: 0.35    # 验收门槛（HANDOFF §5-3）
+  knn_surface_purity_min: 0.7
+smoke:
+  enabled: false             # true 时只用子集跑 2 epoch 验证管线
+  max_windows: 2000
+  epochs: 2

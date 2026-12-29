@@ -1,0 +1,45 @@
+# State 窗口数据集配置（规格书 §3.1 + HANDOFF §2/§5 修正）
+window:
+  size: 20            # 每 20 场比赛一个 state
+  stride: 5           # 步长 5
+  min_matches: 20     # 只保留满窗（生涯早期不满窗舍弃）
+date_range:
+  start: "2010-01-01" # HANDOFF §2-1：主分析窗口 2010–2026
+  end: "2026-12-31"
+exclude_tiers: ["team"]   # 团体赛不进主分析（规格书 §2.1）
+normalization:
+  group_by: ["tour"]      # 按 ATP/WTA 分层 z-score
+  fit_on: "train"         # scaler 只在 train 选手上拟合（防泄漏）
+channels:
+  # 连续通道：每通道产 mean/std/trend 三个统计量
+  stats3:
+    - won
+    - sets_won
+    - sets_lost
+    - games_won
+    - games_lost
+    - dominance_ratio
+    - firstIn_pct
+    - firstWon_pct
+    - secondWon_pct
+    - ace_per_pt
+    - df_per_pt
+    - bpSaved_pct
+    - ret_firstWon_pct
+    - ret_secondWon_pct
+    - bpConv_pct
+    - svpt
+    - ace
+    - df
+    - bpFaced
+    - opp_elo
+    - opp_rank_log1p      # 由 opp_rank 派生
+    - elo_diff
+    - days_since_prev
+    - age
+  # 分布构成通道：只产 mean（即窗口内占比）
+  shares:
+    surface: ["Hard", "Clay", "Grass"]
+    tier: ["G", "F", "M1000", "mid", "low", "O"]
+  booleans:
+    - is_best_of_5        # 由 best_of 派生
