@@ -2,8 +2,13 @@
 
 Sources and licenses (see README.md for the full table):
   tennis  Jeff Sackmann's ATP/WTA match CSVs, CC BY-NC-SA 4.0.
-          Retrieved as git clones of the upstream GitHub mirrors into
-          data/raw/sackmann/{atp,wta}/.
+          The original JeffSackmann/tennis_atp and tennis_wta repositories
+          were taken offline by their author in 2026. We retrieve an
+          archival mirror (Aneeshers/tennis-sackmann-archive, snapshotted
+          from upstream commits of June 2026, redistributed under the same
+          CC BY-NC-SA 4.0 license) cloned into data/raw/sackmann/ with its
+          top-level atp/ and wta/ directories. Byte identity with the
+          upstream files used in this paper was verified by md5 spot checks.
   chess   Lichess Elite Database 2021 (CC0 1.0), monthly PGN zips
           lichess_elite_2021-MM.zip placed into domains/chess/.
           The upstream page (https://database.nikonoel.fr/) hosts the
@@ -30,10 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-TENNIS_REPOS = {
-    "atp": "https://github.com/JeffSackmann/tennis_atp.git",
-    "wta": "https://github.com/JeffSackmann/tennis_wta.git",
-}
+TENNIS_MIRROR = "https://github.com/Aneeshers/tennis-sackmann-archive.git"
 TENNIS_REQUIRED = {
     "atp": ["atp_matches_{y}.csv", "atp_matches_qual_chall_{y}.csv", "atp_players.csv"],
     "wta": ["wta_matches_{y}.csv", "wta_matches_qual_itf_{y}.csv", "wta_players.csv"],
@@ -46,20 +48,17 @@ CHESS_PAGE = "https://database.nikonoel.fr/"
 GO_URL = "https://homepages.cwi.nl/~aeb/go/games/games.7z"
 
 
-def _clone(name: str, url: str, dest: Path) -> None:
-    if dest.exists():
-        print(f"[tennis] {name}: {dest} exists, pulling latest")
-        subprocess.run(["git", "-C", str(dest), "pull", "--ff-only"], check=True)
-        return
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    print(f"[tennis] cloning {url} -> {dest}")
-    subprocess.run(["git", "clone", "--depth", "1", url, str(dest)], check=True)
-
-
 def download_tennis() -> None:
     base = ROOT / "data" / "raw" / "sackmann"
-    for name, url in TENNIS_REPOS.items():
-        _clone(name, url, base / name)
+    if (base / ".git").exists():
+        print(f"[tennis] {base} exists, pulling latest")
+        subprocess.run(["git", "-C", str(base), "pull", "--ff-only"], check=True)
+    elif (base / "atp").exists() and (base / "wta").exists():
+        print(f"[tennis] {base} already populated (not a git checkout), verifying only")
+    else:
+        base.parent.mkdir(parents=True, exist_ok=True)
+        print(f"[tennis] cloning {TENNIS_MIRROR} -> {base}")
+        subprocess.run(["git", "clone", "--depth", "1", TENNIS_MIRROR, str(base)], check=True)
     missing = verify_tennis(verbose=False)
     if missing:
         print(f"[tennis] WARNING: {len(missing)} expected CSVs missing, e.g. {missing[:3]}")

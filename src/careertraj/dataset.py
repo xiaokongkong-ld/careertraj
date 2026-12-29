@@ -14,9 +14,16 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import torch
 import yaml
-from torch.utils.data import Dataset
+
+try:  # torch is only required for the training-time Dataset classes below
+    import torch
+    from torch.utils.data import Dataset
+except ImportError:  # keep scaler/window utilities importable on CPU-only boxes
+    torch = None
+
+    class Dataset:  # minimal stand-in so the class definition still binds
+        pass
 
 from .paths import (OPP_VOCAB_JSON, PLAYER_MATCHES_PARQUET, PROCESSED_DIR,
                     PROJECT_ROOT, STATE_WINDOWS_PARQUET)

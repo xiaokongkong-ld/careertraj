@@ -46,7 +46,7 @@ Paths resolve through `configs/paths.yaml`; set `CAREERTRAJ_DATA_ROOT` if you ke
 
 ```bash
 # 1. Download raw sources (licenses apply, see below)
-python scripts/download_data.py --domain tennis     # git mirrors of Jeff Sackmann's CSVs
+python scripts/download_data.py --domain tennis     # archival mirror of Jeff Sackmann's CSVs (see below)
 python scripts/download_data.py --domain chess      # Lichess Elite 2021 monthly zips
 python scripts/download_data.py --domain go         # CWI Go game collection
 
@@ -98,7 +98,7 @@ tests/              Leakage and split-determinism tests
 
 | Domain | Source | License | Redistribution in this repo |
 | --- | --- | --- | --- |
-| Tennis | Jeff Sackmann's match CSVs (ATP/WTA main draws, qualifying, Challenger, ITF 50k+) | CC BY-NC-SA 4.0 | Download + alignment scripts and checksums; raw records are **not** re-hosted |
+| Tennis | Jeff Sackmann's match CSVs (ATP/WTA main draws, qualifying, Challenger, ITF 50k+), retrieved via the archival mirror `Aneeshers/tennis-sackmann-archive` (upstream repositories were taken offline by their author in 2026; the mirror snapshots the June 2026 upstream commits and was verified byte-identical against the files used in this paper by md5 spot checks) | CC BY-NC-SA 4.0 | Download + alignment scripts and checksums; raw records are **not** re-hosted |
 | Chess | Lichess Elite Database 2021 (filtered from lichess.org exports) | CC0 1.0 | Download script + processed corpus builder |
 | Go | A.E. Brouwer's professional game collection (CWI) | Public domain | Download script + processed corpus builder |
 
