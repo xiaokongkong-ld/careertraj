@@ -36,6 +36,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 TENNIS_MIRROR = "https://github.com/Aneeshers/tennis-sackmann-archive.git"
+# Pinned mirror commit (2026-06-25). The files the pipeline reads are
+# additionally sha256-verified against configs/data_manifest.json, so a
+# moving or corrupted mirror cannot silently change the corpus.
+TENNIS_MIRROR_COMMIT = "83733587353df8a41f2fd4f516147d5aa83f5a8d"
+TENNIS_MANIFEST = ROOT / "configs" / "data_manifest.json"
 TENNIS_REQUIRED = {
     "atp": ["atp_matches_{y}.csv", "atp_matches_qual_chall_{y}.csv", "atp_players.csv"],
     "wta": ["wta_matches_{y}.csv", "wta_matches_qual_itf_{y}.csv", "wta_players.csv"],
@@ -51,19 +56,54 @@ GO_URL = "https://homepages.cwi.nl/~aeb/go/games/games.7z"
 def download_tennis() -> None:
     base = ROOT / "data" / "raw" / "sackmann"
     if (base / ".git").exists():
-        print(f"[tennis] {base} exists, pulling latest")
-        subprocess.run(["git", "-C", str(base), "pull", "--ff-only"], check=True)
+        print(f"[tennis] {base} exists, fetching pinned commit")
+        subprocess.run(["git", "-C", str(base), "fetch", "--depth", "1",
+                        "origin", TENNIS_MIRROR_COMMIT], check=True)
+        subprocess.run(["git", "-C", str(base), "checkout", "-q", "--detach",
+                        "FETCH_HEAD"], check=True)
     elif (base / "atp").exists() and (base / "wta").exists():
         print(f"[tennis] {base} already populated (not a git checkout), verifying only")
     else:
         base.parent.mkdir(parents=True, exist_ok=True)
         print(f"[tennis] cloning {TENNIS_MIRROR} -> {base}")
-        subprocess.run(["git", "clone", "--depth", "1", TENNIS_MIRROR, str(base)], check=True)
+        subprocess.run(["git", "clone", "--depth", "1", TENNIS_MIRROR, str(base)],
+                       check=True)
+        subprocess.run(["git", "-C", str(base), "checkout", "-q", "--detach",
+                        TENNIS_MIRROR_COMMIT], check=True)
     missing = verify_tennis(verbose=False)
     if missing:
-        print(f"[tennis] WARNING: {len(missing)} expected CSVs missing, e.g. {missing[:3]}")
-    else:
-        print("[tennis] OK: expected match CSVs present")
+        sys.exit(f"[tennis] ERROR: {len(missing)} expected CSVs missing, e.g. {missing[:3]}")
+    bad = verify_tennis_hashes()
+    if bad:
+        sys.exit(f"[tennis] ERROR: {len(bad)} files failed the sha256 manifest, e.g. {bad[:3]}")
+    print("[tennis] OK: expected match CSVs present and sha256-verified")
+
+
+def verify_tennis_hashes(verbose: bool = True) -> list[str]:
+    """sha256-check every pipeline input against the pinned manifest."""
+    import hashlib
+    import json
+    if not TENNIS_MANIFEST.exists():
+        print("[tennis] WARNING: no data manifest, skipping content verification")
+        return []
+    man = json.loads(TENNIS_MANIFEST.read_text())
+    base = ROOT / "data" / "raw" / "sackmann"
+    bad = []
+    for rel, meta in man["files"].items():
+        f = base / rel
+        if not f.exists():
+            bad.append(f"{rel} (missing)")
+            continue
+        h = hashlib.sha256()
+        with open(f, "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        if h.hexdigest() != meta["sha256"]:
+            bad.append(f"{rel} (hash mismatch)")
+    if verbose:
+        ok = len(man["files"]) - len(bad)
+        print(f"[tennis] manifest @{man['pinned_commit'][:12]}: {ok}/{len(man['files'])} files OK")
+    return bad
 
 
 def verify_tennis(verbose: bool = True) -> list[str]:
@@ -144,6 +184,7 @@ def main() -> None:
 
     if args.verify:
         verify_tennis()
+        verify_tennis_hashes()
         verify_chess()
         verify_go()
         return

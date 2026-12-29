@@ -1,0 +1,924 @@
+{
+ "source": "https://github.com/Aneeshers/tennis-sackmann-archive",
+ "upstream": "Jeff Sackmann / Tennis Abstract (CC BY-NC-SA 4.0)",
+ "pinned_commit": "83733587353df8a41f2fd4f516147d5aa83f5a8d",
+ "pinned_at": "2026-12-29",
+ "files": {
+  "atp/atp_matches_1968.csv": {
+   "sha256": "d5a3bc05effb3ed63bed940e24ae0ff16422fe95f65b27f0d576678d387520ab",
+   "bytes": 678356
+  },
+  "atp/atp_matches_1969.csv": {
+   "sha256": "4ae8c32b9cbfd28420605968003cf7d6ce8d1b6bd4f6ea09f9a81c8fd375e5bc",
+   "bytes": 497954
+  },
+  "atp/atp_matches_1970.csv": {
+   "sha256": "6ddc8cd978bd5b4edd762f912c3be043364b941a79069aeb211c541fccb071e3",
+   "bytes": 515698
+  },
+  "atp/atp_matches_1971.csv": {
+   "sha256": "25c6caee9dfe026fbebf73d0130517bcc3240ff0a026dc7941eab49f2ae9afc4",
+   "bytes": 569772
+  },
+  "atp/atp_matches_1972.csv": {
+   "sha256": "97956e55b494e02af12097fdbc0211c9dc3fc276e9ac8c73d7258f57e40f86fd",
+   "bytes": 567058
+  },
+  "atp/atp_matches_1973.csv": {
+   "sha256": "cb69503906622eee96aa2b180eb98f37197a0f60ea447e31c8933fdfa2cd57d5",
+   "bytes": 680934
+  },
+  "atp/atp_matches_1974.csv": {
+   "sha256": "f443a464c68b5d5d4ce5b8d60aa3ba4afa2ad39c1ce952cab1429f03c522ef91",
+   "bytes": 675359
+  },
+  "atp/atp_matches_1975.csv": {
+   "sha256": "99f0df691c6e6ee87c1ac12bc2ef9737b51d657e34652440329e768955057d0d",
+   "bytes": 668955
+  },
+  "atp/atp_matches_1976.csv": {
+   "sha256": "881cbbe40d3c301cde37260a64a1a5f8b488bd725acfd4d59f68be7c2e186f1a",
+   "bytes": 627631
+  },
+  "atp/atp_matches_1977.csv": {
+   "sha256": "bec72072c37767250c796a27290491337e21b4451168fc5ae20f7f286388ad4d",
+   "bytes": 662242
+  },
+  "atp/atp_matches_1978.csv": {
+   "sha256": "0c744d94605d5ca5c1e3eb565212ac4b3d109eeb9fd7c57e080bea274ff3a836",
+   "bytes": 618728
+  },
+  "atp/atp_matches_1979.csv": {
+   "sha256": "770db980d8e0ee0e5eaa0aed0cd8ef9c6b952399596a911417103eb2b8302547",
+   "bytes": 636765
+  },
+  "atp/atp_matches_1980.csv": {
+   "sha256": "06de882b1457f899312d440a9a30976b5db796fa355da256b04e6f8c5c26239d",
+   "bytes": 644039
+  },
+  "atp/atp_matches_1981.csv": {
+   "sha256": "612eb0e1d12aabec0567b194cc268d6f6b39c7b9bba5ff679342be7df8146094",
+   "bytes": 629855
+  },
+  "atp/atp_matches_1982.csv": {
+   "sha256": "8b86aeaa0ddcfaad478780e535ffac83bce29a4af54beb423fb64d90bbc9cff7",
+   "bytes": 659355
+  },
+  "atp/atp_matches_1983.csv": {
+   "sha256": "964263dbc0475ad5974e00d63205d8ae98b17a06b41a303d21ebdd321a3f8774",
+   "bytes": 566527
+  },
+  "atp/atp_matches_1984.csv": {
+   "sha256": "ea66b2a3677249097010c395d1598ac9e1daed28972a92fd1a4cf667d7384780",
+   "bytes": 534373
+  },
+  "atp/atp_matches_1985.csv": {
+   "sha256": "e9e4d1dd011946cc1ba85c79c7913ac7d34f4412dc7c1eb85efd4dd8816c31c5",
+   "bytes": 561712
+  },
+  "atp/atp_matches_1986.csv": {
+   "sha256": "e9629111b2d97f281fdacc97e8400319fce3666f9287d4b2846165112d25579c",
+   "bytes": 537262
+  },
+  "atp/atp_matches_1987.csv": {
+   "sha256": "29524470a549301180f460919dfd727735923a3bcaffe65b5c90f18f11dcd370",
+   "bytes": 586907
+  },
+  "atp/atp_matches_1988.csv": {
+   "sha256": "0422031c4e81bf3556889e2460fe265e80d1faaa0a5f90a7afc41c26d62f6292",
+   "bytes": 619621
+  },
+  "atp/atp_matches_1989.csv": {
+   "sha256": "f2599b8ec9054887d6e770179fb19f3babe30d5d76609cb69f7c2c41f7a6843a",
+   "bytes": 596486
+  },
+  "atp/atp_matches_1990.csv": {
+   "sha256": "997932680cd053c70f0efae2b03df367b80908b9df6bf072009ef6c83082bbec",
+   "bytes": 634612
+  },
+  "atp/atp_matches_1991.csv": {
+   "sha256": "3856ac78cf5b002f3a3712b5c104c40af6e75cf75557337df430bcf08eec1477",
+   "bytes": 746768
+  },
+  "atp/atp_matches_1992.csv": {
+   "sha256": "5759d5bec6797295fb88c9d40512a27f129cdfed1cfd7d23270813755e77663b",
+   "bytes": 763840
+  },
+  "atp/atp_matches_1993.csv": {
+   "sha256": "f6f540794722b5f92502dd27faf55ba62373dc74097eb3abe5a2aa6169f98edc",
+   "bytes": 783626
+  },
+  "atp/atp_matches_1994.csv": {
+   "sha256": "98c1b6f0bec44b2d71181b7b45f07d60955e5938fa682d3f4b4def7c0f7dfa38",
+   "bytes": 791852
+  },
+  "atp/atp_matches_1995.csv": {
+   "sha256": "a225e7aec1ccb572b22f54f9a7a6e9efc70c327866633bd0152bf266882b32f2",
+   "bytes": 766161
+  },
+  "atp/atp_matches_1996.csv": {
+   "sha256": "0e35d068424d61d2c217c37c682c0cff99f177d493d3971d6d12ad12619f606d",
+   "bytes": 761022
+  },
+  "atp/atp_matches_1997.csv": {
+   "sha256": "464e755cc918912b81de31346603505fdf409021663f2006e4192535df10e3fd",
+   "bytes": 733924
+  },
+  "atp/atp_matches_1998.csv": {
+   "sha256": "fb62ce8ec89d4e0fefedbe686588c13066e32f72e9e2fa66f2409725d3bee7e8",
+   "bytes": 728661
+  },
+  "atp/atp_matches_1999.csv": {
+   "sha256": "17a83e68735e9aca239aef8895aa07bf7f498d215cc218b58be62bd0f215f2ab",
+   "bytes": 676378
+  },
+  "atp/atp_matches_2000.csv": {
+   "sha256": "e997c6f1fb205da12a35435bc437861e4bf257a071fbc61a63d7a0f28013d419",
+   "bytes": 683736
+  },
+  "atp/atp_matches_2001.csv": {
+   "sha256": "f5dd1aab03c96fa6a319cf90c1c6de6521d46cc29215ae46be53b8ccf010a983",
+   "bytes": 672420
+  },
+  "atp/atp_matches_2002.csv": {
+   "sha256": "db24defbcabb33691d541156c67a43cb54e02f7c772b235828eef7a9fda2dcc3",
+   "bytes": 652591
+  },
+  "atp/atp_matches_2003.csv": {
+   "sha256": "02f0493c4d54ffd36a3efc0f5ac4427ecfb7246a637202fea8346cfb1fd9ad6f",
+   "bytes": 652515
+  },
+  "atp/atp_matches_2004.csv": {
+   "sha256": "7c96aee77843e9bde1db86a3eec42e1f3f4e427cfb34a56a9e790e26ff3e804b",
+   "bytes": 666046
+  },
+  "atp/atp_matches_2005.csv": {
+   "sha256": "be750500a7b25d13842b80b92cc0d1054ae0668b6bc8b58d61c27aed45435610",
+   "bytes": 663228
+  },
+  "atp/atp_matches_2006.csv": {
+   "sha256": "efe21176703a95649abfebec18c8938ed41385a998e93da6c228487be4970c12",
+   "bytes": 663966
+  },
+  "atp/atp_matches_2007.csv": {
+   "sha256": "f14bd5b0c61ad3b8ac56a9a4a885f9dc0ee0db7103c247e578d5fdd4f70fb5d9",
+   "bytes": 647649
+  },
+  "atp/atp_matches_2008.csv": {
+   "sha256": "0484c24dfc9d43633304fb0a20783a869018af14c50b9cee3eba4803ae7d5046",
+   "bytes": 634576
+  },
+  "atp/atp_matches_2009.csv": {
+   "sha256": "2f8c0843a93dc3f132ef5a4c3371d1e0f2a443c84749c50ee7bb733d4907c479",
+   "bytes": 629786
+  },
+  "atp/atp_matches_2010.csv": {
+   "sha256": "29a4331172f0f0bfe839405d098ac0f6d74e93adadfcb3def0d17ab8fc9e74f8",
+   "bytes": 617330
+  },
+  "atp/atp_matches_2011.csv": {
+   "sha256": "ff581b72a698fca292edca70506f2c13d24ef2686e2467a4d02c3bea22e46e6a",
+   "bytes": 614955
+  },
+  "atp/atp_matches_2012.csv": {
+   "sha256": "bf8ecd0399d3ea3432fb1385c6acfc577534368820a6a93278f034ce907003ae",
+   "bytes": 613126
+  },
+  "atp/atp_matches_2013.csv": {
+   "sha256": "44c147210427184a162b987539802ffa5cff93d02d379856e5e473ec2a6b60f6",
+   "bytes": 599659
+  },
+  "atp/atp_matches_2014.csv": {
+   "sha256": "356f2b4c5bcf515b8d677847d0e1701373b3f73c56dc533b496438b12ebfdf06",
+   "bytes": 592118
+  },
+  "atp/atp_matches_2015.csv": {
+   "sha256": "a668ae8ef0cec8d692e79ad7464a7e72a22484c0ed21f63e6a6de52719222467",
+   "bytes": 597382
+  },
+  "atp/atp_matches_2016.csv": {
+   "sha256": "01e8d280376ff0c55cd099114dd76fabfdce58dbcd1a5e602ae72924ee9d2b7d",
+   "bytes": 620602
+  },
+  "atp/atp_matches_2017.csv": {
+   "sha256": "1bed7b843d989e1c1e04525f31e5750afe2e8e58951c85903cf04a029720de30",
+   "bytes": 614292
+  },
+  "atp/atp_matches_2018.csv": {
+   "sha256": "03d4a0608262a2045b7b0f5583b46bc545d5c3815d7affcd24f078a65489bc98",
+   "bytes": 611801
+  },
+  "atp/atp_matches_2019.csv": {
+   "sha256": "eedd5cc83ca84290ca7985adcb3ecb776580485011849df8b843653c4ebb4eb8",
+   "bytes": 588878
+  },
+  "atp/atp_matches_2020.csv": {
+   "sha256": "5050923c78bcae10278e0a8c03842a942c5900883c40432b6bde04fcccca158f",
+   "bytes": 308740
+  },
+  "atp/atp_matches_2021.csv": {
+   "sha256": "e9788e5c261e2e026080d5d7699b70bebe44997d3e99b27fd6bec94e97f129d7",
+   "bytes": 575790
+  },
+  "atp/atp_matches_2022.csv": {
+   "sha256": "503506bbcb5d0b16198d7af7d608b898d1c4b1605d03e42671e92a9da649ed66",
+   "bytes": 611707
+  },
+  "atp/atp_matches_2023.csv": {
+   "sha256": "f4624ca8de126b4f069e65c6b390a2ae203c52dd250c0c159c058902e4da3751",
+   "bytes": 628328
+  },
+  "atp/atp_matches_2024.csv": {
+   "sha256": "4d0700ed23167e95ca1a1a957c3853aa8c064e9798e6d3c22f1ddf8017e4ed54",
+   "bytes": 653213
+  },
+  "atp/atp_matches_2025.csv": {
+   "sha256": "77c651faef28a0b84b5345abeda72b0724f159e413b527d8495f0b9471c6babb",
+   "bytes": 620099
+  },
+  "atp/atp_matches_2026.csv": {
+   "sha256": "98d18c2768d8573fb167f979bb90c3634cf755311709dc6af304e0f8b1e50e37",
+   "bytes": 302245
+  },
+  "atp/atp_matches_amateur.csv": {
+   "sha256": "78e283d917ad320feb8778c92e957a58b3ce6047491c1bcd05d07f84a97f3a3f",
+   "bytes": 3961335
+  },
+  "atp/atp_matches_qual_chall_1978.csv": {
+   "sha256": "93bab24adbebe134b1aba02301e51044ea7ac0293162fa26f0a3fdd22c9abb15",
+   "bytes": 159912
+  },
+  "atp/atp_matches_qual_chall_1979.csv": {
+   "sha256": "a9cdfe085dc64292d0e3dbbed44274a9bc474674d59783ea99d7c45305a6a194",
+   "bytes": 164344
+  },
+  "atp/atp_matches_qual_chall_1980.csv": {
+   "sha256": "674bf55d9be219aa4419add0aa25edc0423740c9241b8247fd96c7f9f57211be",
+   "bytes": 134671
+  },
+  "atp/atp_matches_qual_chall_1981.csv": {
+   "sha256": "25d7eb97004cd90eabdf55efd006a6fb8af1d28cc3e10f7c18e661ee830efa87",
+   "bytes": 248125
+  },
+  "atp/atp_matches_qual_chall_1982.csv": {
+   "sha256": "6c5ae3c710af61bdddb51c88051763bfce2301379df287f1e2154f0f5f7f3912",
+   "bytes": 237614
+  },
+  "atp/atp_matches_qual_chall_1983.csv": {
+   "sha256": "9e5daad9722c839cc3727b5784deec90d912735f44d70632714663f7ad30679b",
+   "bytes": 199340
+  },
+  "atp/atp_matches_qual_chall_1984.csv": {
+   "sha256": "d8ef8c36dfe5c8608ff39f12ce1bf5a836eebefb7b3f5d939d85655ca8b1f6e0",
+   "bytes": 174753
+  },
+  "atp/atp_matches_qual_chall_1985.csv": {
+   "sha256": "5fdf0d7b53434807800ea33123e2a712ffa560050e7d3b8a8f8e9b9e26abf321",
+   "bytes": 217676
+  },
+  "atp/atp_matches_qual_chall_1986.csv": {
+   "sha256": "b29fa623e1e3890f4c52907949d2e95b412c3ae836ddcc89386688fd84fbaf93",
+   "bytes": 292905
+  },
+  "atp/atp_matches_qual_chall_1987.csv": {
+   "sha256": "707c1078fc1ae1da442b0ff0abc9008949c8a402f16422ef76525bb3439c8fa2",
+   "bytes": 340119
+  },
+  "atp/atp_matches_qual_chall_1988.csv": {
+   "sha256": "a19d19f27919e46763090401d43f1fada104f44ab23ad4e802f02312a6e0dc99",
+   "bytes": 477510
+  },
+  "atp/atp_matches_qual_chall_1989.csv": {
+   "sha256": "336a0edf6894539f6d39d05f6483fcae57fd21e6fcbe9e9992c5dd55c428c315",
+   "bytes": 490246
+  },
+  "atp/atp_matches_qual_chall_1990.csv": {
+   "sha256": "2fc9d368ff73f6f831ff4189b1b7bc1dc06ab1c72e3628b68b0977d6dae731ba",
+   "bytes": 381332
+  },
+  "atp/atp_matches_qual_chall_1991.csv": {
+   "sha256": "b3652640d6f8d6d596a0132f970d6227522c8dd735f9a86502cfaf1d1947bdf1",
+   "bytes": 498977
+  },
+  "atp/atp_matches_qual_chall_1992.csv": {
+   "sha256": "1152ba6098041ef42abdf9ff271f77d519c5f2bd6ef5c2114f2a439c4230c5b1",
+   "bytes": 473289
+  },
+  "atp/atp_matches_qual_chall_1993.csv": {
+   "sha256": "b7e454282ef0439bd8276b68db27c4adb4b3561720f2838e76dfbfa8197ea080",
+   "bytes": 512171
+  },
+  "atp/atp_matches_qual_chall_1994.csv": {
+   "sha256": "6e71792deb5ffc916354044d3c0812f8daf99d4e6f478168971c6426ba5f7e96",
+   "bytes": 516656
+  },
+  "atp/atp_matches_qual_chall_1995.csv": {
+   "sha256": "6a03b455172b97600b23fb7c1e6e78ea18403e0c595cce51df1d7e00918dcd1b",
+   "bytes": 452394
+  },
+  "atp/atp_matches_qual_chall_1996.csv": {
+   "sha256": "fe7506ab1cc5079f4f1339f233f31fcdc5d28637792620d3e8076d623c1309ef",
+   "bytes": 522185
+  },
+  "atp/atp_matches_qual_chall_1997.csv": {
+   "sha256": "adc2ca1c30ec4aafe67b588a0e72dcfbbac874d2840fc85a84ef8b9e463ffdf5",
+   "bytes": 571545
+  },
+  "atp/atp_matches_qual_chall_1998.csv": {
+   "sha256": "e18faee412a377fcd1c3fddebc6dfd27116404ef90dc1793690c05eb5fdbcf07",
+   "bytes": 601680
+  },
+  "atp/atp_matches_qual_chall_1999.csv": {
+   "sha256": "1bb37a773551801e0f8b6d559c765bf7b0da7902ff9b615858ace81360ea10e3",
+   "bytes": 613364
+  },
+  "atp/atp_matches_qual_chall_2000.csv": {
+   "sha256": "5aa585a4ba21b56a3efa5970ff6d6ffd0c9b5d15070df05f8059df223890b8dc",
+   "bytes": 725068
+  },
+  "atp/atp_matches_qual_chall_2001.csv": {
+   "sha256": "391c8cce83e341b73f07057e6766a9d50eeb196d812e636ee8d22892a41c2f2b",
+   "bytes": 801434
+  },
+  "atp/atp_matches_qual_chall_2002.csv": {
+   "sha256": "9c8ed2947bbaacc5c7e8fa5d0d6ef280c135dee3132f03a8a2d9fe28cf9f0f34",
+   "bytes": 721764
+  },
+  "atp/atp_matches_qual_chall_2003.csv": {
+   "sha256": "e19d05eb92a2be54738c0cf550c6a701f9e46862d39f86c32cb9c3aedd7337f5",
+   "bytes": 805038
+  },
+  "atp/atp_matches_qual_chall_2004.csv": {
+   "sha256": "b7adb59fd003b3093f5d8139a1aea98713d32911af19b77f5cbb145c848aeaf4",
+   "bytes": 866276
+  },
+  "atp/atp_matches_qual_chall_2005.csv": {
+   "sha256": "d2cb8f49c40ec2cb25310da580133f73cfe919815c25fc7d999c6e9d006c514f",
+   "bytes": 885112
+  },
+  "atp/atp_matches_qual_chall_2006.csv": {
+   "sha256": "8f89a4dbaedb8a3dc275a42e55aa2c721b276c024fc2dff92a1c4fa21794ab44",
+   "bytes": 943480
+  },
+  "atp/atp_matches_qual_chall_2007.csv": {
+   "sha256": "7c00aa54aa78c6a81935d7bb15e578e194976c1e32eb27c022d21400e48f69eb",
+   "bytes": 1228748
+  },
+  "atp/atp_matches_qual_chall_2008.csv": {
+   "sha256": "9a657c3f5bf5ffd922450da7a9d04234bbb32274d7b2112876d06b20fea65594",
+   "bytes": 1253104
+  },
+  "atp/atp_matches_qual_chall_2009.csv": {
+   "sha256": "d2c54c776650d522ce16752b5d7dd2340372d29ca34db4ddf816a9f90bbc5331",
+   "bytes": 1182822
+  },
+  "atp/atp_matches_qual_chall_2010.csv": {
+   "sha256": "27692e9e9b1bad83e72f4bf13e4755c0326bb2055f9fcabdb3d1ae72900210eb",
+   "bytes": 1339380
+  },
+  "atp/atp_matches_qual_chall_2011.csv": {
+   "sha256": "124f42889cdfca4b821287f751a08149695357706bd61edf16b276ab3f6a14fa",
+   "bytes": 1290390
+  },
+  "atp/atp_matches_qual_chall_2012.csv": {
+   "sha256": "a20a9796208897c688fb736cb646df64fb95c07f13bd3e5f667ebfa8718da14f",
+   "bytes": 1303324
+  },
+  "atp/atp_matches_qual_chall_2013.csv": {
+   "sha256": "d770af1c8ae68b232ef0194307ce0bb699f76a4b0c431b520a2675b04a56d248",
+   "bytes": 1310309
+  },
+  "atp/atp_matches_qual_chall_2014.csv": {
+   "sha256": "3c0ae753765c64b96fd5c6b1ac9ef56bface24572bd9522831ab2b344dafe588",
+   "bytes": 1302428
+  },
+  "atp/atp_matches_qual_chall_2015.csv": {
+   "sha256": "ce9f2b779a1f6c5fdc63b271e27a55d2886f9d8036972c65e3393ee41f4bd72c",
+   "bytes": 1368078
+  },
+  "atp/atp_matches_qual_chall_2016.csv": {
+   "sha256": "e904683bb246b8b857f3195982727abcf8080ef9ee4f4c84eba68af2a88f4d3f",
+   "bytes": 1995318
+  },
+  "atp/atp_matches_qual_chall_2017.csv": {
+   "sha256": "1606542028be9862409f96b2446e22999d1d0cf54594f64c43a4d8bf54d6b1cc",
+   "bytes": 1858182
+  },
+  "atp/atp_matches_qual_chall_2018.csv": {
+   "sha256": "4aba1d999f2434efc81aa021461333b0ebcb7eb7201f2e59db15ea77be10ae64",
+   "bytes": 2028708
+  },
+  "atp/atp_matches_qual_chall_2019.csv": {
+   "sha256": "31b019f5f84e8913891e3110e15f9392c79a520c28d383d228bfef6a61decba4",
+   "bytes": 1851348
+  },
+  "atp/atp_matches_qual_chall_2020.csv": {
+   "sha256": "5a7d072aec9b482eef61cdcc35b8981ba2506fb72b5874ddd41e7287e2e32820",
+   "bytes": 681267
+  },
+  "atp/atp_matches_qual_chall_2021.csv": {
+   "sha256": "9a9a7972ea7f8ff39dc844104b50a6f9715945dd8f5a75276522779df4015352",
+   "bytes": 1558091
+  },
+  "atp/atp_matches_qual_chall_2022.csv": {
+   "sha256": "9d20745566fcbc914c4b2249f9f8ac265d27beaa5ff03e3e21280aa298a7a071",
+   "bytes": 2081914
+  },
+  "atp/atp_matches_qual_chall_2023.csv": {
+   "sha256": "2203e889f5b226b83b70bbe60d566bc375f9c38aaf5e90f65284449ab248c800",
+   "bytes": 2217662
+  },
+  "atp/atp_matches_qual_chall_2024.csv": {
+   "sha256": "14ad21e8436ecf625cd17ffeeb60d32df89f14122a4eeb599321f28e708265ca",
+   "bytes": 2327925
+  },
+  "atp/atp_matches_qual_chall_2025.csv": {
+   "sha256": "a93488517ca4c4994a55efacc31a7b9fe5fa7eb94794c07e3c37b19c957102d6",
+   "bytes": 2417119
+  },
+  "atp/atp_matches_qual_chall_2026.csv": {
+   "sha256": "7c9aeb7bf3aefc6501a9a31354042d5e57bc15044d647e8d1fbf78a4fbf3bed9",
+   "bytes": 1195105
+  },
+  "atp/atp_players.csv": {
+   "sha256": "01c49b2044d6b4102fa98f90d86ffd125ab60b5ba36af7868db5ebc856681579",
+   "bytes": 2583451
+  },
+  "wta/wta_matches_1968.csv": {
+   "sha256": "9488a56906ba566a57db8a723513d18b6227f60c1d81fc505ece41abb555efb1",
+   "bytes": 470976
+  },
+  "wta/wta_matches_1969.csv": {
+   "sha256": "24e376c0fc91d211994f13e8b17561014b179de4868e0d6147d47a8f2d15375f",
+   "bytes": 463352
+  },
+  "wta/wta_matches_1970.csv": {
+   "sha256": "67d641a9aa3710cff1a7d40389bb1c1c9e43d2e36c4a100d3c32f741dcfcc976",
+   "bytes": 469094
+  },
+  "wta/wta_matches_1971.csv": {
+   "sha256": "d38acf44b16a0b2628f604f3f1b2b88267ccd8987efdca859f0871835169f6ac",
+   "bytes": 398415
+  },
+  "wta/wta_matches_1972.csv": {
+   "sha256": "e1e005279f8101d3526879b66f287dd1384c1ec2e543797c3229b8229c324ffa",
+   "bytes": 464020
+  },
+  "wta/wta_matches_1973.csv": {
+   "sha256": "be84b3950dca1fe026854dfa59ba46a749c56baa7b91104d42f63213468ee1b9",
+   "bytes": 463274
+  },
+  "wta/wta_matches_1974.csv": {
+   "sha256": "0934913f04f5c41810f09bd7a9861f11e199499a1f510b6bb689d11a07722bf7",
+   "bytes": 438309
+  },
+  "wta/wta_matches_1975.csv": {
+   "sha256": "25c96272c6b494bb7dd0dbc0ffec3de5be82089b02402473916087c1198e3156",
+   "bytes": 421885
+  },
+  "wta/wta_matches_1976.csv": {
+   "sha256": "004495dd3028cbc1aa61623bef7fa8b0e648eddddff22f25c73fcab22d901f40",
+   "bytes": 355207
+  },
+  "wta/wta_matches_1977.csv": {
+   "sha256": "ccfed6538bbfb723375476f7c1b1039f90fe18cc582ea4d8382bbff492ec1ea0",
+   "bytes": 381156
+  },
+  "wta/wta_matches_1978.csv": {
+   "sha256": "3ecd86663f8d49d3e00165c5e77e5d2ff23f7726c97ac59772b9e15fd181c7c9",
+   "bytes": 446548
+  },
+  "wta/wta_matches_1979.csv": {
+   "sha256": "1de0dbd1811007be70c7563a49c0ce19984ef3c769289b954440c9a1fae501d7",
+   "bytes": 371054
+  },
+  "wta/wta_matches_1980.csv": {
+   "sha256": "19f74b8998c6ae5af2ef89aaacb0cf9a0ef508ec7d898f24e95ba333646df500",
+   "bytes": 641447
+  },
+  "wta/wta_matches_1981.csv": {
+   "sha256": "46c973cb7ab749ee20c43ac1e0c408f698ba8e8183f04465131164630def97d9",
+   "bytes": 557369
+  },
+  "wta/wta_matches_1982.csv": {
+   "sha256": "0084d75effe7969a698a09b375a7d6f6efbae38b7888fe26c48070494ad0a7f7",
+   "bytes": 488728
+  },
+  "wta/wta_matches_1983.csv": {
+   "sha256": "1971f7f68c5e545b05d64fa820b479a5ef36ebb2e44b9965ab3c46e3bc41143a",
+   "bytes": 421319
+  },
+  "wta/wta_matches_1984.csv": {
+   "sha256": "17eeca88796dfed6a7d25faa06f51caefd76ffb905fda181f36f69b4dd8a2429",
+   "bytes": 412333
+  },
+  "wta/wta_matches_1985.csv": {
+   "sha256": "798465276ac80a602f61748f1250d2c68a2f6c06664b7aa9f287253bf4f12e10",
+   "bytes": 466733
+  },
+  "wta/wta_matches_1986.csv": {
+   "sha256": "9196902d35e3bc00d2b12d50012582d226f84a414afc49c87beffb434d5651dd",
+   "bytes": 447679
+  },
+  "wta/wta_matches_1987.csv": {
+   "sha256": "33945f0aedde5375c857d48ce9c4b9d2a3d2cd2264c5f9ad42b7530f00028e6c",
+   "bytes": 490185
+  },
+  "wta/wta_matches_1988.csv": {
+   "sha256": "9b8b41a13b5b33286fb1d8a9ea0fa80e315906329e2251cb814de26afe0500d8",
+   "bytes": 516012
+  },
+  "wta/wta_matches_1989.csv": {
+   "sha256": "d7ac509813e11f3a8970b67e5a23967ecaf7a61ade7729a5dfeb366d8078996f",
+   "bytes": 510531
+  },
+  "wta/wta_matches_1990.csv": {
+   "sha256": "5db1af52fc74454ab9b14b9e8eefaaf9e1f758cf3cfeab1532d4eb458b229b6c",
+   "bytes": 495406
+  },
+  "wta/wta_matches_1991.csv": {
+   "sha256": "33d1b30069fe96987fa7193a2b912d6826976b27beb37cddfd0c97ea62e2eed1",
+   "bytes": 501262
+  },
+  "wta/wta_matches_1992.csv": {
+   "sha256": "7e94fea40e2feac404f8adfd4d27a1503440abd3b97c187faf6a575af38112b8",
+   "bytes": 490076
+  },
+  "wta/wta_matches_1993.csv": {
+   "sha256": "a0325db2143b1688e67f11e3040e6be22e0cff47285cedd490c8885e7e69e9bb",
+   "bytes": 519524
+  },
+  "wta/wta_matches_1994.csv": {
+   "sha256": "4753d3b30f48686ae6d8463320df55d747fb709a4281c5091acc882e84e26ef2",
+   "bytes": 476979
+  },
+  "wta/wta_matches_1995.csv": {
+   "sha256": "819e2aac1a713a9a1ddbb21759dd755ce2c2d0102e03920a8ea459e1df5f6f70",
+   "bytes": 461636
+  },
+  "wta/wta_matches_1996.csv": {
+   "sha256": "6067664b536099aaf79e1351b09ef83055d8b513e13b579855a7a7656eec2443",
+   "bytes": 499473
+  },
+  "wta/wta_matches_1997.csv": {
+   "sha256": "e1812e47d354c3d282b14e9ff4cce7009a9eed6e82106ebd99792a8609a1e799",
+   "bytes": 553525
+  },
+  "wta/wta_matches_1998.csv": {
+   "sha256": "e47aeca39c98e59765be2a35f24da11c4c1a7ad1db81ecae88b2b8d13ed53a57",
+   "bytes": 530092
+  },
+  "wta/wta_matches_1999.csv": {
+   "sha256": "dccbce2646b93d93eea4da3c8a04555f247c640e1898a149b903c0ecf45f521c",
+   "bytes": 532623
+  },
+  "wta/wta_matches_2000.csv": {
+   "sha256": "c12d83f08783f9e07d6915b83c8d01f21b20fcee8be1ce60a836b9575432d2c0",
+   "bytes": 538257
+  },
+  "wta/wta_matches_2001.csv": {
+   "sha256": "990595a743240657a72c228bb92e173b6f812a11cbe344f3cb31f8f8c32dac91",
+   "bytes": 578155
+  },
+  "wta/wta_matches_2002.csv": {
+   "sha256": "7a5975d1604cd8abc594f367bb71329e0a82c0b898447577bfaaa8b6d40513b0",
+   "bytes": 586491
+  },
+  "wta/wta_matches_2003.csv": {
+   "sha256": "666e68f5493712f668989cb515487eeb4751b82f8349829bfc8f46b0e22d59ce",
+   "bytes": 560597
+  },
+  "wta/wta_matches_2004.csv": {
+   "sha256": "5e5ccf3bcf84bdfd13ce5eefb8908a7f155209cd069a7f427b734f3c25868090",
+   "bytes": 534228
+  },
+  "wta/wta_matches_2005.csv": {
+   "sha256": "e18627198c180d2775fb905b058e33ae586919cf70fd64371da4e2beb1b879e5",
+   "bytes": 546245
+  },
+  "wta/wta_matches_2006.csv": {
+   "sha256": "2f0af406c4084bca3ebd08f9607c674a30ac68758e2c267cf8f8a5493f812175",
+   "bytes": 552529
+  },
+  "wta/wta_matches_2007.csv": {
+   "sha256": "ff761a58d58d87540c4f9eb884d36305cf9b594f77dee2044aef80aa3f734eb3",
+   "bytes": 564027
+  },
+  "wta/wta_matches_2008.csv": {
+   "sha256": "a33e06cde580dce968f21856aa921fd859bde9c0802ce8133676fce5e9b60612",
+   "bytes": 570102
+  },
+  "wta/wta_matches_2009.csv": {
+   "sha256": "a28b1530bbc8aa64fad441f5a89b28066003e6b9cb5341d1f3e945b78158d3ed",
+   "bytes": 565237
+  },
+  "wta/wta_matches_2010.csv": {
+   "sha256": "e2724c5df7da6f809f4e4e98ca155ef4afafe04b21fcc9eb8be141dabdbfca1b",
+   "bytes": 575707
+  },
+  "wta/wta_matches_2011.csv": {
+   "sha256": "b7fe67118d495950ad89c29da3c7d101f6bef24d7dc2a7bc16b457ea1101fdba",
+   "bytes": 578508
+  },
+  "wta/wta_matches_2012.csv": {
+   "sha256": "cd6a0e8bb5ffc51961988f50d91763aad9b9382090a0308524f48e535fa8c6ac",
+   "bytes": 587031
+  },
+  "wta/wta_matches_2013.csv": {
+   "sha256": "222ca9b649b2ff3ebcb41d8ff82b5d999583e4f934b8fef3187bba9be2c89e9d",
+   "bytes": 562549
+  },
+  "wta/wta_matches_2014.csv": {
+   "sha256": "b668fc5cbfea4e8fe6305fa4faa002173c62d3778c63de6e951fab042c444b12",
+   "bytes": 577123
+  },
+  "wta/wta_matches_2015.csv": {
+   "sha256": "c2de618a2b17a1a220c81c55355d5638dd136f7d58a5576ac4ca170daff3f340",
+   "bytes": 553012
+  },
+  "wta/wta_matches_2016.csv": {
+   "sha256": "261a8ce5eaccd87544cd83d301c1da71eec87398baf502a3b7c142d789e94da6",
+   "bytes": 604928
+  },
+  "wta/wta_matches_2017.csv": {
+   "sha256": "4d3c34ec1037a059ada67e8f2dedfb4f86abd57f49254573533dd2df91f4f0c2",
+   "bytes": 595993
+  },
+  "wta/wta_matches_2018.csv": {
+   "sha256": "b959f99323eabdc87c5466460878b0c7f083d14e3e7edf39ddc79b3a26c74669",
+   "bytes": 575322
+  },
+  "wta/wta_matches_2019.csv": {
+   "sha256": "2debf0089ea85ad1c11c61e25de4c7b1d58ecae51f85b03415d4767fef5d0b16",
+   "bytes": 569881
+  },
+  "wta/wta_matches_2020.csv": {
+   "sha256": "7054ccf5706ba73fe9b58174deaf3a7ce29ae627bf594e717e9f2d8b8d0f5865",
+   "bytes": 267802
+  },
+  "wta/wta_matches_2021.csv": {
+   "sha256": "fe6d57af1bfaeb84bbcf73068f780676a1e7163c84ea42089414e768c0ca714a",
+   "bytes": 534426
+  },
+  "wta/wta_matches_2022.csv": {
+   "sha256": "80b4a2a2a4a45bd6e1e1c8173abd11a245801f155ca6ab564db650fc70adc1c4",
+   "bytes": 533579
+  },
+  "wta/wta_matches_2023.csv": {
+   "sha256": "e96bb073aab5b029ced3625b36b3aacb2223afb3e388c44f596e7addb4334152",
+   "bytes": 572421
+  },
+  "wta/wta_matches_2024.csv": {
+   "sha256": "345e8a7f83e3186e40e282ca6882f4f1233a56587931030e5cd012f1795917be",
+   "bytes": 545115
+  },
+  "wta/wta_matches_2025.csv": {
+   "sha256": "7b145779661bbbcb3349a2d7531f9145211872c1722767f215b07af84008340c",
+   "bytes": 568040
+  },
+  "wta/wta_matches_2026.csv": {
+   "sha256": "2d083fc2fb126ecf1211c745947b2de77d34ac25c1b07a01c74be557f098ec0c",
+   "bytes": 256873
+  },
+  "wta/wta_matches_qual_itf_1968.csv": {
+   "sha256": "6c073f0005b0e48946452618fb8c34db0f17175601c1d556b3ad2bb96e45a201",
+   "bytes": 16917
+  },
+  "wta/wta_matches_qual_itf_1969.csv": {
+   "sha256": "816f988bf0bd31b7ec420e6862d8769b8cc4d00c0ea9b9df29e58c6e91880513",
+   "bytes": 28836
+  },
+  "wta/wta_matches_qual_itf_1970.csv": {
+   "sha256": "965eb95e2824cd0295b7a39e93140ac6b42112b515b2fca5a0a91011897bccdb",
+   "bytes": 30805
+  },
+  "wta/wta_matches_qual_itf_1971.csv": {
+   "sha256": "bc32f45632c8399a40afb2660ae4f6096f64c793c4a9fe2e111a94eb1bb370a1",
+   "bytes": 27136
+  },
+  "wta/wta_matches_qual_itf_1972.csv": {
+   "sha256": "68ae5d1acb93a1f3382712340ad597881b37d8432fc50bd043c7619b84f79382",
+   "bytes": 104320
+  },
+  "wta/wta_matches_qual_itf_1973.csv": {
+   "sha256": "fda2cd1ddaeec85a8b535856e9c10195ce14cb9cab9b32792de1d5d5cc141018",
+   "bytes": 116044
+  },
+  "wta/wta_matches_qual_itf_1974.csv": {
+   "sha256": "b6ea2a132fab93380d156c16b2f3bcf0fa5665d8619d5a098b686bf4d24e39f5",
+   "bytes": 64987
+  },
+  "wta/wta_matches_qual_itf_1975.csv": {
+   "sha256": "39581c81106c62405f17a8db0a562563c47ce6e615ae0fafeef42a01abc2919c",
+   "bytes": 64010
+  },
+  "wta/wta_matches_qual_itf_1976.csv": {
+   "sha256": "b36d8613eee0824af97afea000d4b1a6f6ae40b2278833eb6a8ee7ac627eda69",
+   "bytes": 35129
+  },
+  "wta/wta_matches_qual_itf_1977.csv": {
+   "sha256": "732674ae04145d7388fae765441356aa1b2557cd746650d874d81e0134dfac2f",
+   "bytes": 65543
+  },
+  "wta/wta_matches_qual_itf_1978.csv": {
+   "sha256": "0fc9a103663cdb0ae4f1d88dc5ae1b8ab38a4c69cb5df6c8e6ab53a7768492be",
+   "bytes": 45747
+  },
+  "wta/wta_matches_qual_itf_1979.csv": {
+   "sha256": "053cf37d09550ec61aaf64caa3367cbb780475b95ed7033f3cc216ec22a37b2c",
+   "bytes": 163935
+  },
+  "wta/wta_matches_qual_itf_1980.csv": {
+   "sha256": "8b2e3c3c5f91714e74470be7cff735e016939c732acd075e84a004a4dbee15d2",
+   "bytes": 396154
+  },
+  "wta/wta_matches_qual_itf_1981.csv": {
+   "sha256": "2fd493768a5cb7d83e4a9722da8f56a340f2621c29f851c5cd6c15bf9172ce2e",
+   "bytes": 282268
+  },
+  "wta/wta_matches_qual_itf_1982.csv": {
+   "sha256": "071a4be7dabefb1c58587e8f6172356be4a5624fedecb56593366f00c670584c",
+   "bytes": 285121
+  },
+  "wta/wta_matches_qual_itf_1983.csv": {
+   "sha256": "a307681787b501a56884bb1c4bf37a21566dd2b0a49f80c284ff892a8de8c3a7",
+   "bytes": 389250
+  },
+  "wta/wta_matches_qual_itf_1984.csv": {
+   "sha256": "772816d4ebe0bc0b2489e678a1699f443392d9ae2d1b0043602bf302f53beedc",
+   "bytes": 413038
+  },
+  "wta/wta_matches_qual_itf_1985.csv": {
+   "sha256": "9a4f66401d5b36e0c3affc3c34ac8c5f4e95ecb961d9fcdf13469fe44ffc4c95",
+   "bytes": 503278
+  },
+  "wta/wta_matches_qual_itf_1986.csv": {
+   "sha256": "57be872d4034d29584b72e75bcb980020654f6372b81a5fe912c0d3512b3cae2",
+   "bytes": 536738
+  },
+  "wta/wta_matches_qual_itf_1987.csv": {
+   "sha256": "b56114073567c8849492227bf01e822bf32e08d77b7fa5a98a2d111cec0ec56b",
+   "bytes": 653934
+  },
+  "wta/wta_matches_qual_itf_1988.csv": {
+   "sha256": "87d566f35b883ddb2e985d137c52d7b45634781d2756d26eb5d931d80eb3c3e3",
+   "bytes": 984767
+  },
+  "wta/wta_matches_qual_itf_1989.csv": {
+   "sha256": "7dd97eef61e2b26cca4d75bf94a648e25b515db23c2a2da3313c24646c003baf",
+   "bytes": 1107234
+  },
+  "wta/wta_matches_qual_itf_1990.csv": {
+   "sha256": "6bfaaa552528c0c3c7cee0d64d5f7ad71bad95601aa76df2a085b0a3f3ddd93b",
+   "bytes": 1284745
+  },
+  "wta/wta_matches_qual_itf_1991.csv": {
+   "sha256": "bd17ab5b10d007d65d989be3e5a1aeb0b949225de15e82465b64337f4065a9ae",
+   "bytes": 1538427
+  },
+  "wta/wta_matches_qual_itf_1992.csv": {
+   "sha256": "c64e1d4eb766d3a04547b797d0d1833b002a2a3914344d0f998daede7daae6af",
+   "bytes": 1561744
+  },
+  "wta/wta_matches_qual_itf_1993.csv": {
+   "sha256": "3f5eb112027bde03f4c2a0ad0e9954b7ca55962d5e93b5d654e632a4c1be3052",
+   "bytes": 1646614
+  },
+  "wta/wta_matches_qual_itf_1994.csv": {
+   "sha256": "cb59fed9d243e344a453a79aa74f4bfa4178843f5abdb99667ef9d255cb9e8ba",
+   "bytes": 1607485
+  },
+  "wta/wta_matches_qual_itf_1995.csv": {
+   "sha256": "48941a1b626630e359c14be4dedb361ff4b5a1497bfed5f41ba4c7bf7fb25dfa",
+   "bytes": 1790026
+  },
+  "wta/wta_matches_qual_itf_1996.csv": {
+   "sha256": "4cf2a15eb2c10ce9cbcdc8990642219df70c01ce61e092b36a09f653e15ae593",
+   "bytes": 1454619
+  },
+  "wta/wta_matches_qual_itf_1997.csv": {
+   "sha256": "700cdbdaf346aa2a062200ab58eee7602139df58cd0b5832cd68a0d8e9b6d5a9",
+   "bytes": 1680254
+  },
+  "wta/wta_matches_qual_itf_1998.csv": {
+   "sha256": "876a9009907f5b430693821c8dec241e99f15344438c29f8b866242b0de20051",
+   "bytes": 1786655
+  },
+  "wta/wta_matches_qual_itf_1999.csv": {
+   "sha256": "baec78973cbaeee727aa71be483da736cb316098fd2951c63946b2d06648007f",
+   "bytes": 1696715
+  },
+  "wta/wta_matches_qual_itf_2000.csv": {
+   "sha256": "e2466617f77ee9c0ef4013638e96ac5288d28623e2ba78f18b5753c3494b990d",
+   "bytes": 2056467
+  },
+  "wta/wta_matches_qual_itf_2001.csv": {
+   "sha256": "a0a0d57517a318b7b477959e8ed7484c3c8999cc37ef7084f76f14f51035940f",
+   "bytes": 1947556
+  },
+  "wta/wta_matches_qual_itf_2002.csv": {
+   "sha256": "d127e771c20744254a90a06adc250635e663b048de3fc5f520dbbbcb24e5a4db",
+   "bytes": 2044247
+  },
+  "wta/wta_matches_qual_itf_2003.csv": {
+   "sha256": "777219de771e751f7aecb26e519883c9f624b68e3a6c8653522338635a72cdcf",
+   "bytes": 2111758
+  },
+  "wta/wta_matches_qual_itf_2004.csv": {
+   "sha256": "a38a2a1330c6b0ef5cdd2a50adc4e3236b5e5cbd1ca77e5b0af8faac1391734e",
+   "bytes": 2344612
+  },
+  "wta/wta_matches_qual_itf_2005.csv": {
+   "sha256": "874312fd7ec50d7eed736ea31a164bd147f6ca4bdd04f00156f7d8657467af67",
+   "bytes": 2501708
+  },
+  "wta/wta_matches_qual_itf_2006.csv": {
+   "sha256": "623e793de7080b084c9000f484f4cc873b757525fed7d0a7481b51df13ca44ca",
+   "bytes": 2682623
+  },
+  "wta/wta_matches_qual_itf_2007.csv": {
+   "sha256": "71645c84c6fbc23e6121e353fb3d970a8222d07367dc72bc84722d8c494fdf5b",
+   "bytes": 2742691
+  },
+  "wta/wta_matches_qual_itf_2008.csv": {
+   "sha256": "c70a76affa58610ff4a6a89f65211c8eacd6e92a7d2c2166d7bbdd8c26115b91",
+   "bytes": 2835625
+  },
+  "wta/wta_matches_qual_itf_2009.csv": {
+   "sha256": "9eba11393f5425ceb6808ab47627bfb2fbc55b39fc2ba28ed38b19db5ac782b3",
+   "bytes": 2880740
+  },
+  "wta/wta_matches_qual_itf_2010.csv": {
+   "sha256": "dfd751ecfb57898fa8450af48695105da3fc6cf0771a54112e053a40eb8cf181",
+   "bytes": 3012231
+  },
+  "wta/wta_matches_qual_itf_2011.csv": {
+   "sha256": "b973e0f04618cd156fe8fdbd155ad48e9aba618b2d3a92cc68aa9cdfa2466b04",
+   "bytes": 3240197
+  },
+  "wta/wta_matches_qual_itf_2012.csv": {
+   "sha256": "84a60f06b2de57f92b257ecc1072742a3116c601952b0713d228cab2a49eaed7",
+   "bytes": 3147664
+  },
+  "wta/wta_matches_qual_itf_2013.csv": {
+   "sha256": "4c09c6ffa52ffd57d75615fa0705c65a21a12f147ef7793c62df9ccbc5e46f7f",
+   "bytes": 3525861
+  },
+  "wta/wta_matches_qual_itf_2014.csv": {
+   "sha256": "474b90bd4d0ac7472fc0a7c98f5963cf67c66430cc6d214d59d2b1936f788d11",
+   "bytes": 3558997
+  },
+  "wta/wta_matches_qual_itf_2015.csv": {
+   "sha256": "2385e37cde0497d6274f02ebf7ccb34b1cbf0c27c8310bd1e5ea4d27631a0d65",
+   "bytes": 3707741
+  },
+  "wta/wta_matches_qual_itf_2016.csv": {
+   "sha256": "5c9e54ca650b006f6c8ff815ca85e3623fd818c2b84e5567e29f23c2f2db4536",
+   "bytes": 3660048
+  },
+  "wta/wta_matches_qual_itf_2017.csv": {
+   "sha256": "769e849544d171905474839f9b468ceb1936df057872d5eef37d537377dcd875",
+   "bytes": 3588022
+  },
+  "wta/wta_matches_qual_itf_2018.csv": {
+   "sha256": "5effedb1b7e1b6452ac3d90f095d30cc28cabac56c1e207f11c38811ef510be8",
+   "bytes": 3512725
+  },
+  "wta/wta_matches_qual_itf_2019.csv": {
+   "sha256": "f36b0410dfbb26fe19030c87691e426a75b9f77ad7eae4ed879eae0879bfefb5",
+   "bytes": 5415358
+  },
+  "wta/wta_matches_qual_itf_2020.csv": {
+   "sha256": "a2508272e5fc63acc2638c4add8af2bacf14343acd2f2b6974f86c8ad120206f",
+   "bytes": 1764293
+  },
+  "wta/wta_matches_qual_itf_2021.csv": {
+   "sha256": "db480aa0403fb74d2f6798aa0abcc8c711f54ba3d708a525b9ea2127b8a64a7f",
+   "bytes": 4507109
+  },
+  "wta/wta_matches_qual_itf_2022.csv": {
+   "sha256": "3f57fa35a568452d186baac27c2af0f3e717e05cf68201f81df9f2ddf215a608",
+   "bytes": 6140612
+  },
+  "wta/wta_matches_qual_itf_2023.csv": {
+   "sha256": "df5b59e6ae250a791c80991dfa20d49c6edf10b9cce4dfd0d0aa692715e90242",
+   "bytes": 6352446
+  },
+  "wta/wta_matches_qual_itf_2024.csv": {
+   "sha256": "3766274a4d14af1da056e8488338deb18addcf37399e7b79b57fc67ca19c52d6",
+   "bytes": 7060768
+  },
+  "wta/wta_matches_qual_itf_2025.csv": {
+   "sha256": "1d8f864819792b2d5d0f7218f00b5a5cc4de24003f4d70fc401298a72cda5fa2",
+   "bytes": 4581505
+  },
+  "wta/wta_matches_qual_itf_2026.csv": {
+   "sha256": "e62d00cc6e4fb4f14e6988c0b13e4b2a0a91d3c6275b37696740d5fba8558c65",
+   "bytes": 1903048
+  },
+  "wta/wta_players.csv": {
+   "sha256": "12ec1b029c66cbcf2a7d43329045667aedcf8432874cd8e9c01640c46797bcab",
+   "bytes": 2451358
+  }
+ }
+}
