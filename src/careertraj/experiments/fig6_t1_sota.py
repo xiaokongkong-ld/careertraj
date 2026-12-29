@@ -21,7 +21,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from ..paths import PROCESSED_DIR, TABLES_DIR
-from .fig6_t1 import build_handcrafted, build_labels
+from .fig6_t1 import build_features, build_handcrafted, build_labels
 from .fig6_t1_finetune import PlayerWindowDataset
 
 log = logging.getLogger("fig6_t1_sota")
@@ -50,7 +50,7 @@ def surf_elo_features(players: list[str]) -> np.ndarray:
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    data = PlayerWindowDataset(60, window_end=None, max_windows=7,
+    data = PlayerWindowDataset(60, window_end=50, max_windows=7,
                                windows_name=WINDOWS)
     lab = build_labels()
     lab.index = lab.index.astype(str)
@@ -58,12 +58,22 @@ def main() -> None:
     cohort = lab[(lab["n_matches"] >= 60) &
                  (first >= "2005-01-01") & (first <= "2016-12-31")].index
     players = [p for p in cohort if p in data.player_windows]
+    hand = build_handcrafted(WINDOWS, window_end=50)
+    hand.index = hand.index.astype(str)
+    # 与表 1 主队列一致：再交 v18-s42 嵌入池化索引
+    from .fig6_t1_topn import pd_read as _pd_read
+    meta = _pd_read("pretrain_v18_dual_hoxp_s42_best_2005_v2")
+    Xe = np.load(PROCESSED_DIR /
+                 "embeddings_pretrain_v18_dual_hoxp_s42_best_2005_v2.npy",
+                 mmap_mode="r")
+    emb_idx = build_features(meta, np.asarray(Xe), pool="mean",
+                             window_end=50).index.astype(str)
+    players = [p for p in players
+               if p in set(emb_idx) & set(hand.index)]
     lab = lab.loc[players]
     n = len(players)
     log.info("players: %d", n)
 
-    hand = build_handcrafted(WINDOWS)
-    hand.index = hand.index.astype(str)
     X_hand = hand.loc[players].to_numpy(dtype=np.float64)
     X_surf = surf_elo_features(players)
 
@@ -96,7 +106,7 @@ def main() -> None:
                         oof[te] += clf.predict_proba(X_hand[te])[:, 1] / 3.0
                 auc = roc_auc_score(y, oof)
                 res[name] = auc
-                np.save(TABLES_DIR / f"fig6_t1_sota_{name}_top{T}.npy", oof)
+                np.save(TABLES_DIR / f"fig6_t1_sota_{name}_top{T}_w50.npy", oof)
                 log.info("top%d %-9s AUC=%.4f (%ds)", T, name, auc, time.time() - t0)
             except Exception as e:
                 log.warning("top%d %s FAILED: %s", T, name, e)
@@ -113,11 +123,11 @@ def main() -> None:
                 oof[te] += clf.predict_proba(X_surf[te])[:, 1] / 3.0
         auc = roc_auc_score(y, oof)
         res["surf_elo"] = auc
-        np.save(TABLES_DIR / f"fig6_t1_sota_surf_elo_top{T}.npy", oof)
+        np.save(TABLES_DIR / f"fig6_t1_sota_surf_elo_top{T}_w50.npy", oof)
         log.info("top%d %-9s AUC=%.4f", T, "surf_elo", auc)
         out["thresholds"][f"top{T}"] = res
 
-    with open(TABLES_DIR / "fig6_t1_sota.json", "w") as f:
+    with open(TABLES_DIR / "fig6_t1_sota_w50.json", "w") as f:
         json.dump(out, f, indent=2)
     log.info("saved fig6_t1_sota.json")
 

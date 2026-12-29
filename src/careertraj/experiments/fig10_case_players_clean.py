@@ -1,6 +1,6 @@
 """Table 10 案例球员重跑：主模型 (v18hoxp) 状态 + ExtraTrees 读出器，
-在 2005-2016 主队列（n=1138）上全量训练，输出 11 名晚出道案例球员的
-P(Top-10) / P(Top-20)（embed 与 hand 两个管线）。
+在 2005-2016 主队列上全量训练，输出 11 名晚出道案例球员的
+P(Slam) / P(Top-10) / P(Top-20)（embed 与 hand 两个管线）。
 
 用法：
   python -m careertraj.experiments.fig10_case_players --tag v18hoxp
@@ -22,9 +22,9 @@ from .fig6_t1_finetune import PlayerWindowDataset
 log = logging.getLogger("fig10_case_players")
 
 CASE_NAMES = [
-    "Jack Draper", "Ben Shelton", "Jakub Mensik", "Arthur Fils",
-    "Learner Tien", "Joao Fonseca", "Qinwen Zheng", "Mirra Andreeva",
-    "Emma Navarro", "Victoria Mboko", "Alexandra Eala", "Maya Joint",
+    "Mirra Andreeva", "Emma Navarro", "Victoria Mboko", "Maya Joint",
+    "Linda Noskova", "Jack Draper", "Ben Shelton", "Jakub Mensik",
+    "Arthur Fils", "Learner Tien", "Joao Fonseca",
 ]
 
 
@@ -36,7 +36,7 @@ def main() -> None:
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
-    data = PlayerWindowDataset(60, window_end=None, max_windows=7,
+    data = PlayerWindowDataset(60, window_end=50, max_windows=7,
                                windows_name=args.windows_name)
     lab = build_labels()
     lab.index = lab.index.astype(str)
@@ -46,9 +46,9 @@ def main() -> None:
     meta = pd.read_parquet(PROCESSED_DIR / f"embeddings_{args.emb_tag}_meta.parquet")
     meta["player_id"] = meta["player_id"].astype(str)
     meta = meta.reset_index(drop=True)
-    emb = build_features(meta, np.asarray(X), pool="mean")
+    emb = build_features(meta, np.asarray(X), pool="mean", window_end=50)
     emb.index = emb.index.astype(str)
-    hand = build_handcrafted(args.windows_name)
+    hand = build_handcrafted(args.windows_name, window_end=50)
     hand.index = hand.index.astype(str)
 
     train_cohort = [p for p in lab[(lab["n_matches"] >= 60) &
@@ -57,8 +57,11 @@ def main() -> None:
     log.info("train cohort: %d", len(train_cohort))
 
     # 名字 -> player_id
-    pm = pd.read_parquet(PLAYER_MATCHES_PARQUET, columns=["player_id", "player_name"])
+    pm = pd.read_parquet(PLAYER_MATCHES_PARQUET,
+                         columns=["player_id", "player_name", "tier", "round", "won"])
     pm["player_id"] = pm["player_id"].astype(str)
+    slam_winners = set(pm[(pm["tier"] == "G") & (pm["round"] == "F") & (pm["won"] == 1)]
+                       ["player_id"].unique())
     name2id = (pm.drop_duplicates("player_name")
                  .set_index("player_name")["player_id"].to_dict())
 
@@ -71,9 +74,14 @@ def main() -> None:
             continue
         rec = {"name": name, "player_id": pid,
                "best_rank": int(lab.loc[pid, "best_rank"]),
-               "debut_year": int(str(lab.loc[pid, "first_match_date"])[:4])}
-        for K in (10, 20):
-            ytr = (lab.loc[train_cohort, "best_rank"].to_numpy() <= K).astype(int)
+               "debut_year": int(str(lab.loc[pid, "first_match_date"])[:4]),
+               "realized_slam": int(pid in slam_winners)}
+        targets = {
+            "slam": np.array([int(p in slam_winners) for p in train_cohort]),
+            "top10": (lab.loc[train_cohort, "best_rank"].to_numpy() <= 10).astype(int),
+            "top20": (lab.loc[train_cohort, "best_rank"].to_numpy() <= 20).astype(int),
+        }
+        for target, ytr in targets.items():
             for mname, Xm in (("embed", emb), ("hand", hand)):
                 Xtr = Xm.loc[train_cohort].to_numpy()
                 med = np.nanmedian(Xtr, axis=0)
@@ -85,10 +93,12 @@ def main() -> None:
                                          n_jobs=-1,
                                          random_state=int(rng.integers(0, 2**31 - 1)))
                 m.fit(Xtr, ytr)
-                rec[f"p_top{K}_{mname}"] = round(float(m.predict_proba(xte)[0, 1]), 3)
+                rec[f"p_{target}_{mname}"] = round(float(m.predict_proba(xte)[0, 1]), 3)
         rows.append(rec)
-        log.info("%-18s rank=%4d  p10 %.3f/%.3f  p20 %.3f/%.3f", name,
-                 rec["best_rank"], rec["p_top10_embed"], rec["p_top10_hand"],
+        log.info("%-18s rank=%4d slam=%d  p_slam %.3f/%.3f  p10 %.3f/%.3f  p20 %.3f/%.3f",
+                 name, rec["best_rank"], rec["realized_slam"],
+                 rec["p_slam_embed"], rec["p_slam_hand"],
+                 rec["p_top10_embed"], rec["p_top10_hand"],
                  rec["p_top20_embed"], rec["p_top20_hand"])
 
     with open(RESULTS_DIR / "tables" / f"fig10_case_players_{args.tag}.json", "w") as f:

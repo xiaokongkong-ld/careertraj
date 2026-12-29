@@ -35,12 +35,15 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--emb-tag", default="pretrain_v9_best_2005_v2")
     ap.add_argument("--windows-name", default="state_windows_2005_v2.parquet")
+    ap.add_argument("--window-end", type=int, default=50,
+                    help="strict career-early cutoff: only windows ending at "
+                         "or before this career match enter features")
     ap.add_argument("--repeats", type=int, default=3)
     ap.add_argument("--tag", default="v2")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
-    data = PlayerWindowDataset(60, window_end=None, max_windows=7,
+    data = PlayerWindowDataset(60, window_end=args.window_end, max_windows=7,
                                windows_name=args.windows_name)
     lab = build_labels()
     lab.index = lab.index.astype(str)
@@ -52,10 +55,11 @@ def main() -> None:
 
     X = np.load(PROCESSED_DIR / f"embeddings_{args.emb_tag}.npy", mmap_mode="r")
     meta = pd_read(args.emb_tag)
-    emb = build_features(meta, np.asarray(X), pool="mean")
+    emb = build_features(meta, np.asarray(X), pool="mean",
+                         window_end=args.window_end)
     emb.index = emb.index.astype(str)
 
-    hand = build_handcrafted(args.windows_name)
+    hand = build_handcrafted(args.windows_name, window_end=args.window_end)
     hand.index = hand.index.astype(str)
     elo_cols = [c for c in lab.columns if c.startswith("elo_")]
     elo = lab[elo_cols]

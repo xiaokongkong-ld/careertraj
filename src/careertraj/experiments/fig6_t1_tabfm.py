@@ -22,12 +22,12 @@ from .fig6_t1_topn import pd_read
 log = logging.getLogger("fig6_t1_tabfm")
 THRESHOLDS = [5, 10, 20, 50]
 WINDOWS = "state_windows_2005_v2.parquet"
-EMB_TAG = "pretrain_v17_first_t2021_best_2005_v2"
+EMB_TAG = "pretrain_v18_dual_hoxp_s42_best_2005_v2"
 
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    data = PlayerWindowDataset(60, window_end=None, max_windows=7,
+    data = PlayerWindowDataset(60, window_end=50, max_windows=7,
                                windows_name=WINDOWS)
     lab = build_labels()
     lab.index = lab.index.astype(str)
@@ -38,8 +38,8 @@ def main() -> None:
 
     meta = pd_read(EMB_TAG)
     Xe = np.load(PROCESSED_DIR / f"embeddings_{EMB_TAG}.npy", mmap_mode="r")
-    emb_idx = build_features(meta, np.asarray(Xe), pool="mean").index.astype(str)
-    hand = build_handcrafted(WINDOWS)
+    emb_idx = build_features(meta, np.asarray(Xe), pool="mean", window_end=50).index.astype(str)
+    hand = build_handcrafted(WINDOWS, window_end=50)
     hand.index = hand.index.astype(str)
     keep = set(emb_idx) & set(hand.index)
     common = [p for p in players if p in keep]
@@ -73,12 +73,12 @@ def main() -> None:
             p = oof / cnt
             auc = float(roc_auc_score(y, p))
             res_t["models"][name] = {"auc": auc}
-            np.save(TABLES_DIR / f"fig6_t1_sota_{name}_top{T}.npy", p)
+            np.save(TABLES_DIR / f"fig6_t1_sota_{name}_top{T}_w50.npy", p)
             log.info("== top%-4d %-8s AUC %.4f (%.0fs) ==", T, name, auc,
                      __import__("time").time() - t0)
         results["thresholds"][f"top{T}"] = res_t
 
-    out = TABLES_DIR / "fig6_t1_tabfm.json"
+    out = TABLES_DIR / "fig6_t1_tabfm_w50.json"
     out.write_text(json.dumps(results, ensure_ascii=False, indent=1))
     log.info("saved %s", out)
 

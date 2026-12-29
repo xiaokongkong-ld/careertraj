@@ -51,7 +51,7 @@ REG = {
 
 
 def t1_classification() -> dict:
-    data = PlayerWindowDataset(60, window_end=None, max_windows=7,
+    data = PlayerWindowDataset(60, window_end=50, max_windows=7,
                                windows_name="state_windows_2005_v2.parquet")
     lab = build_labels()
     lab.index = lab.index.astype(str)
@@ -60,7 +60,7 @@ def t1_classification() -> dict:
                  (first >= "2005-01-01") & (first <= "2016-12-31")].index
     players = [p for p in cohort if p in data.player_windows]
     lab = lab.loc[players]
-    hand = build_handcrafted("state_windows_2005_v2.parquet")
+    hand = build_handcrafted("state_windows_2005_v2.parquet", window_end=50)
     hand.index = hand.index.astype(str)
     common = [p for p in players if p in hand.index]
     X = np.nan_to_num(hand.loc[common].to_numpy(dtype="float64"), nan=0.0)
@@ -84,7 +84,7 @@ def t1_classification() -> dict:
             auc = float(roc_auc_score(y, p))
             out["models"].setdefault(mname, {})[f"top{T}"] = {"auc": auc}
             log.info("== T1-clf %s top%d hand AUC %.4f ==", mname, T, auc)
-            np.save(RESULTS_DIR / "tables" / f"fig6_t1_gbdt_oof_{mname}_top{T}.npy", p)
+            np.save(RESULTS_DIR / "tables" / f"fig6_t1_gbdt_oof_{mname}_top{T}_w50.npy", p)
     return out
 
 
@@ -94,7 +94,7 @@ def t1_regression() -> dict:
     first = pd.to_datetime(lab["first_match_date"])
     cohort = lab[(lab["n_matches"] >= 60) &
                  (first >= "2005-01-01") & (first <= "2016-12-31")]
-    hand = build_handcrafted("state_windows_2005_v2.parquet")
+    hand = build_handcrafted("state_windows_2005_v2.parquet", window_end=50)
     hand.index = hand.index.astype(str)
     players = [p for p in cohort.index if p in hand.index]
     X = np.nan_to_num(hand.loc[players].to_numpy(dtype="float64"), nan=0.0)
@@ -124,7 +124,7 @@ def t1_regression() -> dict:
         out["models"][mname] = res
         log.info("== T1-reg %-9s R2 %.4f | PCC %.4f | MedAE %.1f ==",
                  mname, res["r2_log"], res["pcc"], res["medae_rank"])
-        np.save(RESULTS_DIR / "tables" / f"fig6_t1_gbdt_reg_oof_{mname}.npy", p)
+        np.save(RESULTS_DIR / "tables" / f"fig6_t1_gbdt_reg_oof_{mname}_w50.npy", p)
     return out
 
 
@@ -170,7 +170,7 @@ def main() -> None:
         results["t1_regression"] = t1_regression()
     if "t5" in args.tasks:
         results["t5_match"] = t5_match()
-    out = RESULTS_DIR / "tables" / "fig6_t1_gbdt_topn.json"
+    out = RESULTS_DIR / "tables" / "fig6_t1_gbdt_topn_w50.json"
     out.write_text(json.dumps(results, ensure_ascii=False, indent=1))
     log.info("saved %s", out)
     print(json.dumps(results, ensure_ascii=False, indent=1))

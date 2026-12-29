@@ -76,9 +76,13 @@ def build_labels() -> pd.DataFrame:
     return lab
 
 
-def build_features(meta: pd.DataFrame, X: np.ndarray, pool: str = "mean") -> pd.DataFrame:
-    """前 7 个窗口嵌入的选手级池化。"""
+def build_features(meta: pd.DataFrame, X: np.ndarray, pool: str = "mean",
+                   window_end: int | None = None) -> pd.DataFrame:
+    """前 7 个窗口嵌入的选手级池化。window_end 不为 None 时先只保留
+    end_career_match_no <= window_end 的窗口（严格的生涯早期截止）。"""
     m = meta.assign(row=np.arange(len(meta)))
+    if window_end is not None:
+        m = m[m["end_career_match_no"] <= window_end]
     m = m.sort_values(["player_id", "end_career_match_no"]).groupby("player_id").head(7)
     rows = {}
     for pid, gdf in m.groupby("player_id"):
@@ -97,8 +101,11 @@ def build_features(meta: pd.DataFrame, X: np.ndarray, pool: str = "mean") -> pd.
     return pd.DataFrame.from_dict(rows, orient="index")
 
 
-def build_handcrafted(windows_name: str = "state_windows_2005.parquet") -> pd.DataFrame:
+def build_handcrafted(windows_name: str = "state_windows_2005.parquet",
+                      window_end: int | None = None) -> pd.DataFrame:
     win = pd.read_parquet(STATE_WINDOWS_PARQUET.with_name(windows_name))
+    if window_end is not None:
+        win = win[win["end_career_match_no"] <= window_end]
     feats = feature_columns(win)
     win = win.sort_values(["player_id", "end_career_match_no"]).groupby("player_id").head(7)
     return win.groupby("player_id")[feats].mean()

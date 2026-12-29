@@ -43,10 +43,10 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from ..paths import PROCESSED_DIR, RESULTS_DIR, PLAYER_MATCHES_PARQUET
+from ..paths import PROCESSED_DIR, RESULTS_DIR, PLAYER_MATCHES_PARQUET, \
+    STATE_WINDOWS_PARQUET
+from ..split import load_splits
 from .fig6_t1 import build_features, build_handcrafted, build_labels
-from .fig6_t1_finetune import PlayerWindowDataset
-from .fig6_t1_topn import pd_read
 
 log = logging.getLogger("fig6_t1_scout")
 TABLES = RESULTS_DIR / "tables"
@@ -57,8 +57,38 @@ HORIZON_YEARS = 3
 HORIZON = pd.DateOffset(years=HORIZON_YEARS)
 
 WINDOWS_2005 = "state_windows_2005_v2.parquet"
+WINDOW_END = 50   # strict career-early cutoff: only windows ending at or
+                  # before the 50th professional match enter any feature
 SEEDS = ("s42", "s123", "s2024")
 EMB_TAGS = {s: f"pretrain_v18_dual_hoxp_{s}_best_2005_v2" for s in SEEDS}
+
+
+def read_embed_meta(tag: str) -> pd.DataFrame:
+    """Embedding metadata for a tag (same loader as fig6_t1_topn.pd_read,
+    duplicated here so this module stays importable without torch)."""
+    meta = pd.read_parquet(PROCESSED_DIR / f"embeddings_{tag}_meta.parquet")
+    meta["player_id"] = meta["player_id"].astype(str)
+    return meta.reset_index(drop=True)
+
+
+def players_with_windows(max_windows: int = 7, min_windows: int = 3,
+                         window_end: int = WINDOW_END) -> set[str]:
+    """Players with at least `min_windows` state windows ending at or before
+    `window_end`. Torch-free replica of the cohort rule in
+    PlayerWindowDataset(window_end=50): windows are restricted to players in
+    the hashed split union and filtered by the strict cutoff."""
+    keep_players = set().union(*load_splits().values())
+    win = pd.read_parquet(
+        STATE_WINDOWS_PARQUET.with_name(WINDOWS_2005),
+        columns=["window_id", "player_id", "end_career_match_no"])
+    win = win[win["player_id"].astype(str).isin(keep_players)]
+    win = win[win["end_career_match_no"] <= window_end]
+    win = win.sort_values(["player_id", "end_career_match_no"])
+    out = set()
+    for pid, g in win.groupby("player_id"):
+        if len(g.index.to_numpy()[:max_windows]) >= min_windows:
+            out.add(str(pid))
+    return out
 
 
 # ---------------------------------------------------------------- cohort ---
@@ -180,20 +210,20 @@ def main() -> None:
     y_all = horizon_labels(pan, "top20", HORIZON_YEARS)
 
     # Features: everything uses only the first 50 matches (causal).
-    data = PlayerWindowDataset(60, window_end=None, max_windows=7,
-                               windows_name=WINDOWS_2005)
+    win_players = players_with_windows()
     lab = build_labels()
     lab.index = lab.index.astype(str)
     elo_cols = [c for c in lab.columns if c.startswith("elo_")]
-    hand_full = build_handcrafted(WINDOWS_2005)
+    hand_full = build_handcrafted(WINDOWS_2005, window_end=WINDOW_END)
     hand_full.index = hand_full.index.astype(str)
 
     emb_by_seed = {}
     for s in SEEDS:
-        meta = pd_read(EMB_TAGS[s])
+        meta = read_embed_meta(EMB_TAGS[s])
         X = np.load(PROCESSED_DIR / f"embeddings_{EMB_TAGS[s]}.npy",
                     mmap_mode="r")
-        e = build_features(meta, np.asarray(X), pool="mean")
+        e = build_features(meta, np.asarray(X), pool="mean",
+                           window_end=WINDOW_END)
         e.index = e.index.astype(str)
         emb_by_seed[s] = e
     emb_common = set.intersection(*[set(e.index) for e in emb_by_seed.values()])
@@ -209,7 +239,7 @@ def main() -> None:
     a = pan[(pan["first_match_date"] >= "2005-01-01") &
             (pan["first_match_date"] <= "2016-12-31")].copy()
     cand = [p for p in a.index if p in emb_common and p in hand_full.index
-            and p in lab.index and p in data.player_windows]
+            and p in lab.index and p in win_players]
     log.info("Panel A candidate pool %d, fully featured %d", len(a), len(cand))
 
     years = a.loc[cand, "match50_date"].dt.year.to_numpy()
@@ -264,15 +294,15 @@ def main() -> None:
     hist = [p for p in lab[(lab["n_matches"] >= 60) &
             (first >= "2005-01-01") & (first <= "2016-12-31")].index
             if p in emb_common and p in hand_full.index
-            and p in data.player_windows and pd.notna(y_all.get(p))]
+            and p in win_players and pd.notna(y_all.get(p))]
     hist_career = [p for p in lab[(lab["n_matches"] >= 60) &
                    (first >= "2005-01-01") & (first <= "2016-12-31")].index
                    if p in emb_common and p in hand_full.index
-                   and p in data.player_windows]
+                   and p in win_players]
     late = [p for p in lab[(lab["n_matches"] >= 60) &
             (first >= "2017-01-01")].index
             if p in emb_common and p in hand_full.index
-            and p in data.player_windows
+            and p in win_players
             and m50.get(p, pd.NaT) > PRETRAIN_CUTOFF]
 
     ytr_h = y_all.loc[hist].to_numpy().astype(int)

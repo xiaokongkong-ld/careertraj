@@ -216,10 +216,11 @@ def run_cv(arm: str, data, players, y, device, repeats: int, seed0: int = 42):
     return oof
 
 
-def run_linprobe(emb_tag: str, players, y, repeats: int = 3):
+def run_linprobe(emb_tag: str, players, y, repeats: int = 3,
+                 window_end: int | None = None):
     meta = pd.read_parquet(PROCESSED_DIR / f"embeddings_{emb_tag}_meta.parquet")
     X = np.load(PROCESSED_DIR / f"embeddings_{emb_tag}.npy", mmap_mode="r")
-    emb = build_features(meta, np.asarray(X), pool="mean")
+    emb = build_features(meta, np.asarray(X), pool="mean", window_end=window_end)
     emb.index = emb.index.astype(str)
     common = [p for p in players if p in emb.index]
     Xm = np.nan_to_num(emb.loc[common].to_numpy(dtype="float64"), nan=0.0)
@@ -246,25 +247,28 @@ def main() -> None:
     ap.add_argument("--emb-tag", default="pretrain_v18_dual_hoxp_s42_best_2005_v2")
     ap.add_argument("--windows-name", default="state_windows_2005_v2.parquet")
     ap.add_argument("--repeats", type=int, default=3)
+    ap.add_argument("--window-end", type=int, default=50,
+                    help="严格的生涯早期截止：只用 end_career_match_no<=window_end 的窗口")
     ap.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
-    data = PlayerWindowDataset(60, window_end=None, max_windows=7,
+    data = PlayerWindowDataset(60, window_end=args.window_end, max_windows=7,
                                windows_name=args.windows_name)
     lab = build_labels(); lab.index = lab.index.astype(str)
     first = lab["first_match_date"].astype(str)
     cohort = lab[(lab["n_matches"] >= 60) &
                  (first >= "2005-01-01") & (first <= "2016-12-31")].index
     # 与表 1 官方行完全一致的 1,138 人：队列 ∩ 窗口 ≥3 ∩ 手工特征 ∩ 三种子嵌入
-    hand = build_handcrafted(args.windows_name); hand.index = hand.index.astype(str)
+    hand = build_handcrafted(args.windows_name, window_end=args.window_end); hand.index = hand.index.astype(str)
     emb_idx = None
     for tag in (args.emb_tag,
-                "pretrain_v18_dual_hoxp_s123_best_v18ho_s123",
-                "pretrain_v18_dual_hoxp_s2024_best_v18ho_s2024"):
+                "pretrain_v18_dual_hoxp_s123_best_2005_v2",
+                "pretrain_v18_dual_hoxp_s2024_best_2005_v2"):
         meta = pd.read_parquet(PROCESSED_DIR / f"embeddings_{tag}_meta.parquet")
         X = np.load(PROCESSED_DIR / f"embeddings_{tag}.npy", mmap_mode="r")
-        emb = build_features(meta, np.asarray(X), pool="mean")
+        emb = build_features(meta, np.asarray(X), pool="mean",
+                             window_end=args.window_end)
         emb.index = emb.index.astype(str)
         emb_idx = set(emb.index) if emb_idx is None else (emb_idx & set(emb.index))
     players = [str(p) for p in cohort
@@ -275,7 +279,8 @@ def main() -> None:
              {t: int(y[:, j].sum()) for j, t in enumerate(TARGETS)})
 
     if args.arm == "linprobe":
-        oof, used, ym = run_linprobe(args.emb_tag, players, y, args.repeats)
+        oof, used, ym = run_linprobe(args.emb_tag, players, y, args.repeats,
+                                     window_end=args.window_end)
         players_out, y_out = used, ym
     else:
         oof = run_cv(args.arm, data, players, y, args.device, args.repeats)
@@ -286,10 +291,13 @@ def main() -> None:
         aucs[t] = float(roc_auc_score(y_out[:, j], oof[:, j]))
     log.info("OOF AUC %s", aucs)
     out = {"arm": args.arm, "emb_tag": args.emb_tag, "n_players": len(players_out),
+           "window_end": args.window_end,
            "targets": {t: {"auc": aucs[t],
                            "n_pos": int(y_out[:, j].sum())}
                        for j, t in enumerate(TARGETS)}}
     stem = f"fig6_t1_seqsup_{args.arm}"
+    if args.window_end is not None:
+        stem += f"_w{args.window_end}"
     np.save(TABLES_DIR / f"{stem}_oof.npy", oof)
     (TABLES_DIR / f"{stem}.json").write_text(json.dumps(out, indent=2))
     log.info("saved %s", TABLES_DIR / f"{stem}.json")

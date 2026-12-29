@@ -59,7 +59,7 @@ def build_glicko_traj(lab_index: pd.Index) -> pd.DataFrame:
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    data = PlayerWindowDataset(60, window_end=None, max_windows=7,
+    data = PlayerWindowDataset(60, window_end=50, max_windows=7,
                                windows_name="state_windows_2005_v2.parquet")
     lab = build_labels()
     lab.index = lab.index.astype(str)
@@ -96,12 +96,12 @@ def main() -> None:
             auc = float(roc_auc_score(y, oof / cnt))
             res_t["models"][mname] = {"auc": auc}
             np.save(RESULTS_DIR / "tables" /
-                    f"fig6_t1_glicko_v2_oof_{mname.replace('+','_')}_top{T}.npy",
+                    f"fig6_t1_glicko_v2_oof_{mname.replace('+','_')}_top{T}_w50.npy",
                     oof / cnt)
             log.info("== top%-4d %-12s AUC %.4f ==", T, mname, auc)
         results["thresholds"][f"top{T}"] = res_t
 
-    out = RESULTS_DIR / "tables" / "fig6_t1_glicko_v2.json"
+    out = RESULTS_DIR / "tables" / "fig6_t1_glicko_v2_w50.json"
     out.write_text(json.dumps(results, ensure_ascii=False, indent=1))
     log.info("saved %s", out)
 

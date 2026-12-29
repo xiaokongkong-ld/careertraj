@@ -36,7 +36,7 @@ def main() -> None:
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
-    data = PlayerWindowDataset(60, window_end=None, max_windows=7,
+    data = PlayerWindowDataset(60, window_end=50, max_windows=7,
                                windows_name=args.windows_name)
     lab = build_labels()
     lab.index = lab.index.astype(str)
@@ -55,9 +55,9 @@ def main() -> None:
     meta = pd.read_parquet(PROCESSED_DIR / f"embeddings_{args.emb_tag}_meta.parquet")
     meta["player_id"] = meta["player_id"].astype(str)
     meta = meta.reset_index(drop=True)
-    emb = build_features(meta, np.asarray(X), pool="mean")
+    emb = build_features(meta, np.asarray(X), pool="mean", window_end=50)
     emb.index = emb.index.astype(str)
-    hand = build_handcrafted(args.windows_name)
+    hand = build_handcrafted(args.windows_name, window_end=50)
     hand.index = hand.index.astype(str)
 
     train_cohort = [p for p in lab[(lab["n_matches"] >= 60) &
