@@ -14,8 +14,9 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-PY = ROOT / ".venv" / "Scripts" / "python.exe"
+PY = Path(sys.executable)
 PROC = ROOT / "data" / "processed"
+CANONICAL_SPLITS = ROOT / "configs" / "splits_v2.json"
 
 PM_V2 = PROC / "player_matches_v2.parquet"
 SPLITS_V2 = PROC / "splits_v2.json"
@@ -42,27 +43,29 @@ def env() -> dict:
 
 
 def step_splits():
-    """同一稳定哈希 => 老选手划分不变，新选手（纯挑战赛）新增。"""
+    """Regenerate the player split from the deterministic hash and verify it
+    against the canonical, versioned file shipped in configs/splits_v2.json
+    (drift must be 0). The canonical set also retains the two ghost players
+    that disappeared from the v2 corpus, so historical assignments never move."""
     sys.path.insert(0, str(ROOT / "src"))
     from careertraj.split import assign_split
     players = set((pd.read_parquet(PM_V2, columns=["player_id"])["player_id"]
                    .astype(str).unique()))
-    old = json.loads((PROC / "splits.json").read_text())["players"]
-    old_map = {p: s for s, ps in old.items() for p in ps}
-    players |= set(old_map)  # 老选手全部保留（含 v2 中消失的 2 个幽灵选手）
+    canonical = json.loads(CANONICAL_SPLITS.read_text())["players"]
+    canonical_map = {p: s for s, ps in canonical.items() for p in ps}
+    players |= set(canonical_map)
     splits = {"train": [], "val": [], "test": []}
     for pid in sorted(players):
         splits[assign_split(pid)].append(pid)
+    new_map = {p: s for s, ps in splits.items() for p in ps}
+    drift = sum(1 for p, s in canonical_map.items() if new_map.get(p) != s)
+    print(f"[splits] total={len(players)} drift_vs_canonical={drift} "
+          f"(must be 0)", flush=True)
+    assert drift == 0
     SPLITS_V2.write_text(json.dumps({
         "version": "v1", "ratios": {"train": .8, "val": .1, "test": .1},
         "n_players": {k: len(v) for k, v in splits.items()},
         "players": splits}, ensure_ascii=False, indent=1))
-    # 校验老选手划分未变
-    new_map = {p: s for s, ps in splits.items() for p in ps}
-    drift = sum(1 for p, s in old_map.items() if new_map.get(p) != s)
-    print(f"[splits] total={len(players)} drift_vs_old={drift} "
-          f"(must be 0)", flush=True)
-    assert drift == 0
 
 
 def run(mod_cmd: list[str], label: str):

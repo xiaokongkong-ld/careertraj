@@ -4,7 +4,7 @@ The benchmark's causal protocol in one page. Every reported number in the paper 
 
 ## Principles
 
-1. **Player-level partitioning.** Players are assigned to train/validation/test (8:1:1) by a deterministic hash of the player id (`careertraj.split`). A player's entire match history lives in exactly one split. Split files are versioned on disk (`data/processed/splits*.json`); split determinism is asserted by `tests/test_leakage.py`.
+1. **Player-level partitioning.** Players are assigned to train/validation/test (8:1:1) by a deterministic hash of the player id (`careertraj.split`). A player's entire match history lives in exactly one split. The canonical tennis split is versioned in the repository (`configs/splits_v2.json`) and `scripts/build_v7_data.py` regenerates it from the hash and asserts zero drift against that file; split determinism is also asserted by `tests/test_leakage.py`.
 2. **Temporal cutoffs.** Pre-training observes only windows ending before the corpus cutoff (tennis and Go: 2021-12-31; chess: 2021-09-30). All downstream labels are computed from records strictly after each prediction point.
 3. **Gradient isolation.** Every player evaluated on T1 is removed from gradient-based pre-training entirely. A stricter control additionally removes the eligibility cohort from the early-stopping validation split; headline results are preserved (paper, Appendix A.6).
 4. **Normalization discipline.** Scalers (z-score, token scalers) are fit on training-split players only.
