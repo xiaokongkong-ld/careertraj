@@ -35,7 +35,9 @@ def test_splits_disjoint_and_complete(splits):
         .astype(str)
         .unique()
     )
-    assert train | val | test == pm_players
+    # 划分可以是语料选手的超集：权威文件保留已从语料消失的幽灵选手，
+    # 以保证历史划分逐位不变；反向（语料选手缺划分）绝不允许。
+    assert pm_players <= (train | val | test)
 
 
 def test_splits_reproducible(splits):

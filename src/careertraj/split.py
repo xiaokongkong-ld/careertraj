@@ -12,7 +12,7 @@ import json
 
 import pandas as pd
 
-from .paths import PLAYER_MATCHES_PARQUET, SPLITS_JSON
+from .paths import PLAYER_MATCHES_PARQUET, PROJECT_ROOT, SPLITS_JSON
 
 RATIOS = {"train": 0.8, "val": 0.1, "test": 0.1}
 SPLIT_VERSION = "v1"  # 改了划分逻辑才升版本，升版本必须同步通知所有下游实验
@@ -34,12 +34,24 @@ def assign_split(player_id: str) -> str:
 
 
 def build_splits(save: bool = True) -> dict[str, list[str]]:
-    """从 player_matches.parquet 生成划分并落盘。返回 {split: [player_id, ...]}。"""
-    players = (
+    """从 player_matches.parquet 生成划分并落盘。返回 {split: [player_id, ...]}。
+
+    若仓库带有权威划分文件（configs/splits_v2.json），把其中的选手全集并入
+    哈希输入：这些选手包含已从语料消失的"幽灵选手"，保留它们才能保证
+    历史划分逐位不变（step_splits 另断言与权威文件零漂移）。
+    """
+    players = set(
         pd.read_parquet(PLAYER_MATCHES_PARQUET, columns=["player_id"])["player_id"]
         .astype(str)
         .unique()
     )
+    canonical = PROJECT_ROOT / "configs" / "splits_v2.json"
+    if canonical.exists():
+        players |= {
+            p
+            for ps in json.loads(canonical.read_text(encoding="utf-8"))["players"].values()
+            for p in ps
+        }
     splits: dict[str, list[str]] = {"train": [], "val": [], "test": []}
     for pid in sorted(players):
         splits[assign_split(pid)].append(pid)
