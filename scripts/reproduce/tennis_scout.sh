@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Reproduce Table 2 (scouting backtest): both panels and all sensitivity
+# Reproduce Table 3 (scouting backtest): both panels and all sensitivity
 # variants, end to end from the built corpus and the three main checkpoints.
 #
-# Expected console anchors (paper Table 2):
-#   Panel A top20_3y: n=975, pos=36; embed AUC 0.9267 / PR 0.4362 / 28-of-104
-#   Panel B:          n_eval=105, n_pos=11; embed AUC 0.8994 / PR 0.5949 / 5-of-11
+# Expected console anchors (paper Table 3):
+#   Panel A top20_3y: n=977, pos=36; embed AUC 0.9231 / PR 0.3427 / 24-of-103
+#   Panel B:          n_eval=105, n_pos=11; embed AUC 0.9081 / PR 0.5814 / 5-of-11
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)

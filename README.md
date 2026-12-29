@@ -71,14 +71,14 @@ Domain-specific pipelines for chess and Go live in `domains/chess/` and `domains
 
 | Paper table | Chain | What it runs |
 | --- | --- | --- |
-| Table 1 (T1 tennis, 3 seeds) | `scripts/reproduce/tennis_t1.sh` | pre-train 3 seeds -> embed -> `fig6_t1_topn` -> `fig_objective_3seed` |
-| Table 1 seq. baselines | `scripts/reproduce/tennis_t1_baselines.sh` | `fig6_t1_seqsup` arms: supervised GRU / 1D-CNN / linear probe |
-| Table 2 (scouting backtest) | `scripts/reproduce/tennis_scout.sh` | `fig6_t1_scout`: decision-time cohorts, 3y Top-20 endpoint, both panels + sensitivities (anchors: Panel A n=975/36 pos., Panel B n=105/11 pos.) |
-| Table 4 (T2 tennis) | `scripts/reproduce/tennis_t2.sh` | `fig7_t5_finetune_v16` with the T1 checkpoints |
-| Table 5 (T3 tennis) | `scripts/reproduce/tennis_t3.sh` | `fig_grid_states` -> `fig_grid_v18main` -> `fig_grid_time6mo_v18main` |
-| Table 6 (objectives) | `scripts/reproduce/tennis_objectives.sh` | recon-only / autoregressive arms, 3 seeds each |
-| Table 7 (chess) | `scripts/reproduce/chess.sh` | `parse_elite` -> `build_windows` -> `chess_pretrain` -> `chess_embed` -> `chess_t1_tabfm` / `chess_t2` |
-| Table 16 (Go) | `scripts/reproduce/go.sh` | `build_go_matches` -> `build_go_windows` -> `go_pretrain` -> `go_eval` |
+| Table 2 (T1 tennis, 3 seeds) | `scripts/reproduce/tennis_t1.sh` | pre-train 3 seeds -> embed -> `fig6_t1_topn` -> `fig_objective_3seed` |
+| Table 2 seq. baselines | `scripts/reproduce/tennis_t1_baselines.sh` | `fig6_t1_seqsup` arms: supervised GRU / 1D-CNN / linear probe |
+| Table 3 (scouting backtest) | `scripts/reproduce/tennis_scout.sh` | `fig6_t1_scout`: decision-time cohorts, 3y Top-20 endpoint, both panels + sensitivities (anchors: Panel A n=977/36 pos., Panel B n=105/11 pos.) |
+| Table 5 (T2 tennis) | `scripts/reproduce/tennis_t2.sh` | `fig7_t5_finetune_v16` with the T1 checkpoints |
+| Table 6 (T3 tennis) | `scripts/reproduce/tennis_t3.sh` | `fig_grid_states` -> `fig_grid_v18main` -> `fig_grid_time6mo_v18main` |
+| Table 12 (objectives) | `scripts/reproduce/tennis_objectives.sh` | recon-only / autoregressive arms, 3 seeds each |
+| Table 11 (chess) | `scripts/reproduce/chess.sh` | `parse_elite` -> `build_windows` -> `chess_pretrain` -> `chess_embed` -> `chess_t1_tabfm` / `chess_t2` |
+| Table 17 (Go) | `scripts/reproduce/go.sh` | `build_go_matches` -> `build_go_windows` -> `go_pretrain` -> `go_eval` |
 
 Every chain writes its metrics JSON to `results/tables/`; the paper numbers are read from those files. Processed artifacts (parquet corpora, splits with hashes, scalers) are checksummed and versioned; see `docs/protocol.md` for the split hashes and cutoffs used in the paper.
 
