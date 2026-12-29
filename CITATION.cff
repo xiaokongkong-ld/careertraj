@@ -3,8 +3,12 @@ message: If you use this software or the benchmark, please cite it as below.
 type: software
 title: "CareerTraj: A Leakage-Controlled Benchmark and Pre-Trained Baseline for Multi-Timescale Career Prediction in Tennis, Chess, and Go"
 authors:
-  - family-names: TODO
-    given-names: TODO
+  - family-names: Li
+    given-names: Dan
+  - family-names: Yi
+    given-names: Mengyuan
+  - family-names: Yang
+    given-names: Peizhen
 version: 1.0.0
 date-released: 2027-01-25
 url: https://github.com/xiaokongkong-ld/careertraj
