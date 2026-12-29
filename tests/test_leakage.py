@@ -18,7 +18,13 @@ from careertraj.state_windows import feature_columns, fit_scaler, load_config
 
 @pytest.fixture(scope="module")
 def splits() -> dict[str, list[str]]:
-    return load_splits()
+    try:
+        return load_splits()
+    except FileNotFoundError:
+        pytest.skip(
+            "splits not built yet; run scripts/download_data.py --domain tennis "
+            "and the corpus builders first (see README)"
+        )
 
 
 def test_splits_disjoint_and_complete(splits):
