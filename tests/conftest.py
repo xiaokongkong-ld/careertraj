@@ -13,6 +13,7 @@ from pathlib import Path
 PROC = Path(__file__).resolve().parents[1] / "data" / "processed"
 
 _DEFAULTS = {
+    "CAREERTRAJ_MATCHES": "matches_v2.parquet",
     "CAREERTRAJ_PLAYER_MATCHES": "player_matches_v2.parquet",
     "CAREERTRAJ_SPLITS": "splits_v2.json",
     "CAREERTRAJ_STATE_WINDOWS": "state_windows_v2.parquet",
