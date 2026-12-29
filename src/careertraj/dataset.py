@@ -44,7 +44,12 @@ def numeric_channels() -> list[str]:
 
 
 def fit_token_scaler(save: bool = True) -> dict:
-    """在 train 选手、2010+、非团体赛的 token 上按 tour 拟合 z-score。"""
+    """在 train 选手、2010+、非团体赛的 token 上按 tour 拟合 z-score。
+
+    拟合数据截止到预训练语料截止日（2021-12-31），与论文的 corpus cutoff
+    声明保持一致；在此之前该函数曾按 date_range.end（2026 年底）拟合，
+    会让截止后的分布信息渗入归一化常数（审稿意见 M2）。"""
+    PRETRAIN_CORPUS_CUTOFF = "2021-12-31"
     cfg = yaml.safe_load(
         (PROJECT_ROOT / "configs" / "state_windows.yaml").read_text(encoding="utf-8")
     )
@@ -53,7 +58,7 @@ def fit_token_scaler(save: bool = True) -> dict:
     pm["date"] = pd.to_datetime(pm["date"])
     pm = pm[
         (pm["date"] >= cfg["date_range"]["start"])
-        & (pm["date"] <= cfg["date_range"]["end"])
+        & (pm["date"] <= min(str(cfg["date_range"]["end"]), PRETRAIN_CORPUS_CUTOFF))
         & (~pm["tier"].isin(cfg["exclude_tiers"]))
     ]
     pm = pm.copy()

@@ -208,6 +208,10 @@ def main() -> None:
     pan = build_player_panel()
     pan = pan[pan["n_matches"] >= 50]
     y_all = horizon_labels(pan, "top20", HORIZON_YEARS)
+    # M3 variant labels: early departures (<3y follow-up because the player
+    # stopped competing) count as non-attainment instead of being censored.
+    y_all_retire = horizon_labels(pan, "top20", HORIZON_YEARS,
+                                  retire_negative=True)
 
     # Features: everything uses only the first 50 matches (causal).
     win_players = players_with_windows()
@@ -304,12 +308,21 @@ def main() -> None:
             if p in emb_common and p in hand_full.index
             and p in win_players
             and m50.get(p, pd.NaT) > PRETRAIN_CUTOFF]
+    # M3 sensitivity variant: decision-time pool additionally includes players
+    # whose careers stopped at 50--59 matches (at the 50th-match decision point
+    # it is unknowable whether a player will reach 60; they are scored from the
+    # same first-50 window and count as non-attainment if they retired early).
+    late50 = [p for p in lab[(lab["n_matches"] >= 50) &
+              (first >= "2017-01-01")].index
+              if p in emb_common and p in hand_full.index
+              and p in win_players
+              and m50.get(p, pd.NaT) > PRETRAIN_CUTOFF]
 
     ytr_h = y_all.loc[hist].to_numpy().astype(int)
     ytr_c = (lab.loc[hist_career, "best_rank"].to_numpy() <= 20).astype(int)
     log.info("Panel B train pools 3y %d (pos %d) / career %d (pos %d) | "
-             "prospective pool %d", len(hist), ytr_h.sum(), len(hist_career),
-             ytr_c.sum(), len(late))
+             "prospective pool %d (w50-incl variant %d)", len(hist),
+             ytr_h.sum(), len(hist_career), ytr_c.sum(), len(late), len(late50))
 
     def et_fit(Xtr_, ytr_):
         m = ExtraTreesClassifier(n_estimators=500, min_samples_leaf=5,
@@ -318,48 +331,67 @@ def main() -> None:
         return m
 
     scores_b: dict[str, np.ndarray] = {}
+    scores_b50: dict[str, np.ndarray] = {}
     for tag, tr_idx, ytr_ in [("3y", hist, ytr_h),
                               ("career", hist_career, ytr_c)]:
         preds = [et_fit(e.loc[tr_idx].to_numpy(), ytr_)
                  .predict_proba(e.loc[late].to_numpy())[:, 1]
                  for e in emb_by_seed.values()]
         scores_b[f"embed_{tag}"] = np.mean(preds, axis=0)
+        preds50 = [et_fit(e.loc[tr_idx].to_numpy(), ytr_)
+                   .predict_proba(e.loc[late50].to_numpy())[:, 1]
+                   for e in emb_by_seed.values()]
+        scores_b50[f"embed_{tag}"] = np.mean(preds50, axis=0)
         med = np.nanmedian(hand_full.loc[tr_idx].to_numpy(), axis=0)
         Xh_tr = np.where(np.isnan(hand_full.loc[tr_idx].to_numpy()), med,
                          hand_full.loc[tr_idx].to_numpy())
         Xh_te = np.where(np.isnan(hand_full.loc[late].to_numpy()), med,
                          hand_full.loc[late].to_numpy())
         scores_b[f"hand_{tag}"] = et_fit(Xh_tr, ytr_).predict_proba(Xh_te)[:, 1]
+        Xh_te50 = np.where(np.isnan(hand_full.loc[late50].to_numpy()), med,
+                           hand_full.loc[late50].to_numpy())
+        scores_b50[f"hand_{tag}"] = et_fit(Xh_tr, ytr_).predict_proba(Xh_te50)[:, 1]
         Xe_tr = lab.loc[tr_idx, elo_cols].to_numpy()
         Xe_te = lab.loc[late, elo_cols].to_numpy()
+        Xe_te50 = lab.loc[late50, elo_cols].to_numpy()
         mede = np.nanmedian(Xe_tr, axis=0)
         Xe_tr = np.where(np.isnan(Xe_tr), mede, Xe_tr)
         Xe_te = np.where(np.isnan(Xe_te), mede, Xe_te)
+        Xe_te50 = np.where(np.isnan(Xe_te50), mede, Xe_te50)
         m = make_pipeline(StandardScaler(),
                           LogisticRegression(max_iter=3000, C=1.0))
         m.fit(Xe_tr, ytr_)
         scores_b[f"elo_{tag}"] = m.predict_proba(Xe_te)[:, 1]
+        m50_ = make_pipeline(StandardScaler(),
+                             LogisticRegression(max_iter=3000, C=1.0))
+        m50_.fit(Xe_tr, ytr_)
+        scores_b50[f"elo_{tag}"] = m50_.predict_proba(Xe_te50)[:, 1]
 
-    yl = y_all.loc[late]
-    ev = yl.notna().to_numpy()
-    y = yl[ev].to_numpy().astype(int)
-    log.info("Panel B evaluable %d, positives %d (%.1f%%)",
-             len(y), y.sum(), 100 * y.mean())
+    def eval_panel(scores, pool, tag, labels):
+        yl = labels.loc[pool]
+        ev = yl.notna().to_numpy()
+        y = yl[ev].to_numpy().astype(int)
+        log.info("Panel B[%s] evaluable %d, positives %d (%.1f%%)",
+                 tag, len(y), y.sum(), 100 * y.mean())
+        panel: dict = {"n_late": len(pool), "n_eval": int(ev.sum()),
+                       "n_pos": int(y.sum()), "models": {}}
+        for name, sc in scores.items():
+            se = sc[ev]
+            k, hits, prec = shortlist(y, se)
+            panel["models"][name] = {
+                "auc": round(roc_auc_score(y, se), 4) if len(np.unique(y)) > 1
+                else float("nan"),
+                "pr_auc": round(average_precision_score(y, se), 4),
+                "shortlist": {"k": k, "hits": hits, "precision": prec}}
+            log.info("B[%s]/%-6s AUC %.4f | PR %.4f | shortlist %d/%d hits",
+                     tag, name, panel["models"][name]["auc"],
+                     panel["models"][name]["pr_auc"], hits, k)
+        return panel
 
-    panel_b: dict = {"n_late": len(late), "n_eval": int(ev.sum()),
-                     "n_pos": int(y.sum()), "models": {}}
-    for name, sc in scores_b.items():
-        se = sc[ev]
-        k, hits, prec = shortlist(y, se)
-        panel_b["models"][name] = {
-            "auc": round(roc_auc_score(y, se), 4) if len(np.unique(y)) > 1
-            else float("nan"),
-            "pr_auc": round(average_precision_score(y, se), 4),
-            "shortlist": {"k": k, "hits": hits, "precision": prec}}
-        log.info("B/%-6s AUC %.4f | PR %.4f | shortlist %d/%d hits",
-                 name, panel_b["models"][name]["auc"],
-                 panel_b["models"][name]["pr_auc"], hits, k)
+    panel_b = eval_panel(scores_b, late, "n60", y_all)
     results["panel_B_prospective"] = panel_b
+    results["panel_B_prospective_w50incl"] = eval_panel(
+        scores_b50, late50, "w50incl", y_all_retire)
 
     TABLES.mkdir(parents=True, exist_ok=True)
     out = TABLES / "fig6_t1_scout.json"

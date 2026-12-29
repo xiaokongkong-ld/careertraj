@@ -20,8 +20,8 @@ The benchmark's causal protocol in one page. Every reported number in the paper 
 
 | Task | Pre-train exclusion | Corpus cutoff | Test set | Seeds | Adaptation |
 | --- | --- | --- | --- | --- | --- |
-| T1 career (tennis) | All 1,138 evaluation players removed from training | 2021-12-31 | Pooled OOF, cohort A (n = 1,138) | 3 | Frozen + ExtraTrees |
-| T1 scouting backtest | Same gradient isolation as T1 | 2021-12-31 | Panel A: 975 players (debut 2005-2016), 5-fold CV; Panel B: 105 players (debut 2017+) | 3 | Frozen + ExtraTrees |
+| T1 career (tennis) | All 1,148 evaluation players removed from training | 2021-12-31 | Pooled OOF, cohort A (n = 1,148) | 3 | Frozen + ExtraTrees |
+| T1 scouting backtest | Same gradient isolation as T1 | 2021-12-31 | Panel A: 977 players (debut 2005-2016), 5-fold CV; Panel B: 105 players (debut 2017+) | 3 | Frozen + ExtraTrees |
 | T1 late-debut / cases | Outcomes postdate cutoff; 73/468 players have earlier windows in the corpus | 2021-12-31 | Players debuting 2017+ (n = 468); 11 named case players | 1 (seed 42) | Frozen + ExtraTrees |
 | T2 match (tennis) | Hashed player-level split | 2021-12-31 | 68,481 matches, 2023+ | 3 | Last-2-layer fine-tune |
 | T3 state (tennis) | Hashed player-level split | 2021-12-31 | 8,218 / 8,127 points, 2023+ | 3 | Frozen + ridge |

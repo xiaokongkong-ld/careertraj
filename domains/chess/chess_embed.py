@@ -254,7 +254,10 @@ def cmd_t1(arm="damped"):
     lab = pd.DataFrame(rows, columns=["player", "peak_elo"]).set_index("player")
     log.info("t1 pool: %d players, peak_elo quantiles: %s", len(lab),
              lab["peak_elo"].quantile([0.5, 0.75, 0.9, 0.95]).round(0).to_dict())
-    idx_in_win = {p: i for i, p in enumerate(win["player_id"])}
+    # 严格取每名棋手 end_game_no==50 的前 50 盘窗口（窗口文件含滑动窗口，
+    # 直接 dict 覆盖会错取最后一窗，造成未来泄漏）
+    _w50 = win[win["end_game_no"] == 50]
+    idx_in_win = dict(zip(_w50["player_id"], _w50.index))
     recs = []
     for pid, peak in lab["peak_elo"].items():
         wrow = first50.loc[pid]

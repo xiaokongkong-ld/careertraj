@@ -18,12 +18,12 @@ CareerTraj packages three competitive domains into one suite: canonical corpora,
 
 | Domain | Task | CareerTraj | Strongest baseline |
 | --- | --- | --- | --- |
-| Tennis | T1 Top-5 AUC (first 50 matches) | **0.936** | 0.923 (handcrafted + ExtraTrees) |
-| Tennis | T1 Slam title AUC | **0.939** | 0.923 (handcrafted + ExtraTrees) |
+| Tennis | T1 Top-5 AUC (first 50 matches) | **0.926** | 0.922 (handcrafted + ExtraTrees) |
+| Tennis | T1 Slam title AUC | **0.947** | 0.921 (handcrafted + ExtraTrees) |
 | Tennis | T2 match AUC (2023+) | **0.714** | 0.711 (same-input XGBoost) |
 | Tennis | T3 6-month win rate R2 | **0.188** | 0.143 (handcrafted) |
-| Chess | T1 >=2600 milestone AUC | **0.989** | 0.943 (handcrafted + TabDPT) |
-| Go | T1 major-title win AUC | **0.975** | 0.863 (handcrafted) |
+| Chess | T1 >=2600 milestone AUC | 0.942 | **0.943** (handcrafted + TabICL) |
+| Go | T1 major-title win AUC | **0.936** | 0.870 (handcrafted) |
 
 All numbers are out-of-sample, computed under the protocol in `docs/protocol.md`. Tennis T1 uses a three-seed ensemble with every evaluated player removed from gradient-based pre-training; see the paper for per-task protocol details and sensitivity analyses.
 

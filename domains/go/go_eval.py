@@ -266,7 +266,10 @@ def cmd_t1(arm="damped"):
              len(lab),
              lab["peak_elo"].quantile([0.5, 0.75, 0.9, 0.95]).round(0).to_dict(),
              int((lab["big7_wins"] >= 1).sum()))
-    idx_in_win = {p: i for i, p in enumerate(win["player_id"])}
+    # 严格取每名棋手 end_game_no==WINDOW 的前 WINDOW 盘窗口（窗口文件含滑动窗口，
+    # 直接 dict 覆盖会错取最后一窗，造成未来泄漏）
+    _w50 = win[win["end_game_no"] == WINDOW]
+    idx_in_win = dict(zip(_w50["player_id"], _w50.index))
     recs = [(pid, idx_in_win[pid], row["peak_elo"], row["big7_wins"])
             for pid, row in lab.iterrows()]
     pids = [r[0] for r in recs]

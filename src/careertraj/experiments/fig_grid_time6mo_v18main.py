@@ -114,13 +114,18 @@ def main() -> None:
     preds["elo"] = r.predict(F_elo[is_te])
 
     boot = {m: [] for m in preds}
+    # M5-4 修正：按球员索引重采样并保留重复（np.isin 布尔掩码会丢弃
+    # 重复抽样、把 CI 人为压窄；真正的 cluster bootstrap 要保留重复行）
+    rows_by_p: dict[str, list[int]] = {}
+    for i, p in enumerate(players_te):
+        rows_by_p.setdefault(p, []).append(i)
     for _ in range(N_BOOT):
         samp = rng.choice(upl, size=len(upl), replace=True)
-        m = np.isin(players_te, samp)
-        if m.sum() < 100 or np.std(yte[m]) < 1e-6:
+        idx = np.concatenate([rows_by_p[p] for p in samp])
+        if len(idx) < 100 or np.std(yte[idx]) < 1e-6:
             continue
         for name in preds:
-            boot[name].append(r2_score(yte[m], preds[name][m]))
+            boot[name].append(r2_score(yte[idx], preds[name][idx]))
     out = {"days": DAYS, "n_train": int(is_tr.sum()),
            "n_test": int(is_te.sum()), "models": {}, "paired_delta": {}}
     for name in preds:
