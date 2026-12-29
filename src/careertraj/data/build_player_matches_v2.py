@@ -301,6 +301,7 @@ def main():
         return
 
     out = os.path.join(OUT_DIR, "player_matches_v2.parquet")
+    os.makedirs(OUT_DIR, exist_ok=True)
     pm.to_parquet(out, index=False)
     print(f"Saved {out}")
     for c in ("winner_seed", "loser_seed"):
