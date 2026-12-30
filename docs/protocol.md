@@ -12,9 +12,9 @@ The benchmark's causal protocol in one page. Every reported number in the paper 
 
 ## Tasks
 
-* **T1 (career scale).** From the first 50 professional matches (tennis) or games (chess, Go), predict career milestones: ranking thresholds (Top-50/20/10/5) and at least one Grand Slam singles title (tennis); peak-rating tiers (chess, Go) and major-title wins (Go). Readout: frozen states + ExtraTrees; three-seed ensemble, pooled out-of-fold scoring.
+* **T1 (career scale).** From the first 50 professional matches (tennis) or games (chess, Go), predict career milestones: ranking thresholds (Top-50/20/10/5) and at least one Grand Slam singles title (tennis); peak-rating tiers (chess, Go) and winning at least one game in the seven major Japanese title events (Go). Readout: frozen states + ExtraTrees; three-seed ensemble, pooled out-of-fold scoring.
 * **T2 (match scale).** Predict single-match outcomes prospectively (tennis: 68,481 matches, 2023+). Adaptation: last-two-layer fine-tuning of the pre-trained encoder.
-* **T3 (state scale).** Forecast win rate over future match bins (1-5, 6-10, 11-20, 21-40) and a six-month calendar horizon. Readout: frozen states + ridge regression.
+* **T3 (state scale).** Forecast win rate over future match bins (1-5, 6-10, 11-20, 21-40) and a six-month calendar horizon. Readout: frozen states + ridge regression; three seeds, predictions averaged before scoring.
 
 ## Per-task summary
 
@@ -25,8 +25,8 @@ The benchmark's causal protocol in one page. Every reported number in the paper 
 | T1 late-debut / cases | Outcomes postdate cutoff; 73/468 players have earlier windows in the corpus | 2021-12-31 | Players debuting 2017+ (n = 468); 11 named case players | 1 (seed 42) | Frozen + ExtraTrees |
 | T2 match (tennis) | Hashed player-level split | 2021-12-31 | 68,481 matches, 2023+ | 3 | Last-2-layer fine-tune |
 | T3 state (tennis) | Hashed player-level split | 2021-12-31 | 8,218 / 8,127 points, 2023+ | 3 | Frozen + ridge |
-| Chess mirrors | Hashed player-level split | 2021-09-30 | Oct-Dec 2021 tasks; milestones on 3,982 val+test players | 1 | Frozen / last2 |
-| Go mirrors | Hashed player-level split | 2021-12-31 | 266 evaluation players | 1 | Frozen |
+| Chess mirrors | Hashed player-level split | 2021-09-30 | Oct-Dec 2021 tasks; milestones on 3,982 val+test players (1,822/771/318 positives at the three tiers) | 1 | Frozen / last2 |
+| Go mirrors | Hashed player-level split | 2021-12-31 | 266 evaluation players (64 held out; the top-5% tier has a single held-out positive) | 1 | Frozen |
 
 ## Baselines
 

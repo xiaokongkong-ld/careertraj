@@ -60,7 +60,10 @@ def main():
     (ROOT / "go_tour_vocab.json").write_text(
         json.dumps({"vocab": tour_vocab}))
 
-    tr = df["player"].isin(set(splits["train"]))
+    # z-score 归一化（仅 train 球员、且只用语料截止日前的对局拟合；
+    # 此前按全部日期拟合会让截止后分布信息渗入归一化常数，审稿意见 Maj3）
+    tr = (df["player"].isin(set(splits["train"]))
+          & (df["date"] <= PRETRAIN_END))
     scaler = {}
     for c in NUM_CHANS:
         v = df.loc[tr, c].to_numpy(dtype="float64")

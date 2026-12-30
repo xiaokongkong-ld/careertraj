@@ -23,7 +23,7 @@ CareerTraj packages three competitive domains into one suite: canonical corpora,
 | Tennis | T2 match AUC (2023+) | **0.714** | 0.711 (same-input XGBoost) |
 | Tennis | T3 6-month win rate R2 | **0.188** | 0.143 (handcrafted) |
 | Chess | T1 >=2600 milestone AUC | 0.942 | **0.943** (handcrafted + TabICL) |
-| Go | T1 major-title win AUC | **0.936** | 0.870 (handcrafted) |
+| Go | T1 major-event game win AUC | **0.936** | 0.870 (handcrafted) |
 
 All numbers are out-of-sample, computed under the protocol in `docs/protocol.md`. Tennis T1 uses a three-seed ensemble with every evaluated player removed from gradient-based pre-training; see the paper for per-task protocol details and sensitivity analyses.
 
@@ -75,7 +75,7 @@ Domain-specific pipelines for chess and Go live in `domains/chess/` and `domains
 | Table 2 seq. baselines | `scripts/reproduce/tennis_t1_baselines.sh` | `fig6_t1_seqsup` arms: supervised GRU / 1D-CNN / linear probe |
 | Table 3 (scouting backtest) | `scripts/reproduce/tennis_scout.sh` | `fig6_t1_scout`: decision-time cohorts, 3y Top-20 endpoint, both panels + sensitivities (anchors: Panel A n=977/36 pos., Panel B n=105/11 pos.) |
 | Table 5 (T2 tennis) | `scripts/reproduce/tennis_t2.sh` | `fig7_t5_finetune_v16` with the T1 checkpoints |
-| Table 6 (T3 tennis) | `scripts/reproduce/tennis_t3.sh` | `fig_grid_states` -> `fig_grid_v18main` -> `fig_grid_time6mo_v18main` |
+| Table 6 (T3 tennis) | `scripts/reproduce/tennis_t3.sh` | `fig_grid_states` (3 hoxp seeds) -> `fig_grid_t3_ens` |
 | Table 12 (objectives) | `scripts/reproduce/tennis_objectives.sh` | recon-only / autoregressive arms, 3 seeds each |
 | Table 11 (chess) | `scripts/reproduce/chess.sh` | `parse_elite` -> `build_windows` -> `chess_pretrain` -> `chess_embed` -> `chess_t1_tabfm` / `chess_t2` |
 | Table 17 (Go) | `scripts/reproduce/go.sh` | `build_go_matches` -> `build_go_windows` -> `go_pretrain` -> `go_eval` |

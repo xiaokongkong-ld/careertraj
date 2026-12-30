@@ -318,6 +318,17 @@ def main() -> None:
               and p in win_players
               and m50.get(p, pd.NaT) > PRETRAIN_CUTOFF]
 
+    # Maj2 clean variant: drop the 60-match requirement AND require a full
+    # potential three-year follow-up at the data end (m50 <= DATA_END - 3y),
+    # so standard censoring excludes only genuine early departures.
+    m50max = DATA_END - HORIZON
+    late3y = [p for p in lab[(lab["n_matches"] >= 50) &
+              (first >= "2017-01-01")].index
+              if p in emb_common and p in hand_full.index
+              and p in win_players
+              and m50.get(p, pd.NaT) > PRETRAIN_CUTOFF
+              and m50.get(p, pd.NaT) <= m50max]
+
     ytr_h = y_all.loc[hist].to_numpy().astype(int)
     ytr_c = (lab.loc[hist_career, "best_rank"].to_numpy() <= 20).astype(int)
     log.info("Panel B train pools 3y %d (pos %d) / career %d (pos %d) | "
@@ -332,6 +343,7 @@ def main() -> None:
 
     scores_b: dict[str, np.ndarray] = {}
     scores_b50: dict[str, np.ndarray] = {}
+    scores_b3y: dict[str, np.ndarray] = {}
     for tag, tr_idx, ytr_ in [("3y", hist, ytr_h),
                               ("career", hist_career, ytr_c)]:
         preds = [et_fit(e.loc[tr_idx].to_numpy(), ytr_)
@@ -342,6 +354,10 @@ def main() -> None:
                    .predict_proba(e.loc[late50].to_numpy())[:, 1]
                    for e in emb_by_seed.values()]
         scores_b50[f"embed_{tag}"] = np.mean(preds50, axis=0)
+        preds3y = [et_fit(e.loc[tr_idx].to_numpy(), ytr_)
+                   .predict_proba(e.loc[late3y].to_numpy())[:, 1]
+                   for e in emb_by_seed.values()]
+        scores_b3y[f"embed_{tag}"] = np.mean(preds3y, axis=0)
         med = np.nanmedian(hand_full.loc[tr_idx].to_numpy(), axis=0)
         Xh_tr = np.where(np.isnan(hand_full.loc[tr_idx].to_numpy()), med,
                          hand_full.loc[tr_idx].to_numpy())
@@ -351,13 +367,18 @@ def main() -> None:
         Xh_te50 = np.where(np.isnan(hand_full.loc[late50].to_numpy()), med,
                            hand_full.loc[late50].to_numpy())
         scores_b50[f"hand_{tag}"] = et_fit(Xh_tr, ytr_).predict_proba(Xh_te50)[:, 1]
+        Xh_te3y = np.where(np.isnan(hand_full.loc[late3y].to_numpy()), med,
+                           hand_full.loc[late3y].to_numpy())
+        scores_b3y[f"hand_{tag}"] = et_fit(Xh_tr, ytr_).predict_proba(Xh_te3y)[:, 1]
         Xe_tr = lab.loc[tr_idx, elo_cols].to_numpy()
         Xe_te = lab.loc[late, elo_cols].to_numpy()
         Xe_te50 = lab.loc[late50, elo_cols].to_numpy()
+        Xe_te3y = lab.loc[late3y, elo_cols].to_numpy()
         mede = np.nanmedian(Xe_tr, axis=0)
         Xe_tr = np.where(np.isnan(Xe_tr), mede, Xe_tr)
         Xe_te = np.where(np.isnan(Xe_te), mede, Xe_te)
         Xe_te50 = np.where(np.isnan(Xe_te50), mede, Xe_te50)
+        Xe_te3y = np.where(np.isnan(Xe_te3y), mede, Xe_te3y)
         m = make_pipeline(StandardScaler(),
                           LogisticRegression(max_iter=3000, C=1.0))
         m.fit(Xe_tr, ytr_)
@@ -366,6 +387,7 @@ def main() -> None:
                              LogisticRegression(max_iter=3000, C=1.0))
         m50_.fit(Xe_tr, ytr_)
         scores_b50[f"elo_{tag}"] = m50_.predict_proba(Xe_te50)[:, 1]
+        scores_b3y[f"elo_{tag}"] = m50_.predict_proba(Xe_te3y)[:, 1]
 
     def eval_panel(scores, pool, tag, labels):
         yl = labels.loc[pool]
@@ -392,6 +414,8 @@ def main() -> None:
     results["panel_B_prospective"] = panel_b
     results["panel_B_prospective_w50incl"] = eval_panel(
         scores_b50, late50, "w50incl", y_all_retire)
+    results["panel_B_prospective_w50_3yfu"] = eval_panel(
+        scores_b3y, late3y, "w50_3yfu", y_all)
 
     TABLES.mkdir(parents=True, exist_ok=True)
     out = TABLES / "fig6_t1_scout.json"
