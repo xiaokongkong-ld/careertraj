@@ -76,9 +76,9 @@ Domain-specific pipelines for chess and Go live in `domains/chess/` and `domains
 | Table 3 (scouting backtest) | `scripts/reproduce/tennis_scout.sh` | `fig6_t1_scout`: decision-time cohorts, 3y Top-20 endpoint, both panels + sensitivities (anchors: Panel A n=977/36 pos., Panel B n=105/11 pos.) |
 | Table 5 (T2 tennis) | `scripts/reproduce/tennis_t2.sh` | `fig7_t5_finetune_v16` with the T1 checkpoints |
 | Table 6 (T3 tennis) | `scripts/reproduce/tennis_t3.sh` | `fig_grid_states` (3 hoxp seeds) -> `fig_grid_t3_ens` |
-| Table 12 (objectives) | `scripts/reproduce/tennis_objectives.sh` | recon-only / autoregressive arms, 3 seeds each |
-| Table 11 (chess) | `scripts/reproduce/chess.sh` | `parse_elite` -> `build_windows` -> `chess_pretrain` -> `chess_embed` -> `chess_t1_tabfm` / `chess_t2` |
-| Table 17 (Go) | `scripts/reproduce/go.sh` | `build_go_matches` -> `build_go_windows` -> `go_pretrain` -> `go_eval` |
+| Table 16 (objectives) | `scripts/reproduce/tennis_objectives.sh` | recon-only / autoregressive arms, 3 seeds each |
+| Table 15 (chess) | `scripts/reproduce/chess.sh` | `parse_elite` -> `build_windows` -> `chess_pretrain` -> `chess_embed` -> `chess_t1_tabfm` / `chess_t2` |
+| Table 21 (Go) | `scripts/reproduce/go.sh` | `build_go_matches` -> `build_go_windows` -> `go_pretrain` -> `go_eval` |
 
 Every chain writes its metrics JSON to `results/tables/`; the paper numbers are read from those files. Processed artifacts (parquet corpora, splits with hashes, scalers) are checksummed and versioned; see `docs/protocol.md` for the split hashes and cutoffs used in the paper.
 
